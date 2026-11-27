@@ -1,0 +1,75 @@
+game_pk,at_bat_number,pitches,batter_id,batter,pitcher_id,pitcher,inning,half,outs_before,runners_before,event_pitch,event_pa,score_before_pitch,score_before_pa,score_after_pitch,score_after_pa,outs_after_pa,mismatch
+823244,1,6,663757,Trent Grisham,657277,Logan Webb,1,Top,0,"-,-,-",strikeout,strikeout,0-0,0-0,0-0,0-0,1,False
+823244,2,7,592450,Aaron Judge,657277,Logan Webb,1,Top,1,"-,-,-",strikeout,strikeout,0-0,0-0,0-0,0-0,2,False
+823244,3,4,641355,Cody Bellinger,657277,Logan Webb,1,Top,2,"-,-,-",field_out,field_out,0-0,0-0,0-0,0-0,3,False
+823244,4,4,650333,Luis Arraez,608331,Max Fried,1,Bot,0,"-,-,-",walk,walk,0-0,0-0,0-0,0-0,0,False
+823244,5,5,656305,Matt Chapman,608331,Max Fried,1,Bot,0,"650333,-,-",force_out,force_out,0-0,0-0,0-0,0-0,1,False
+823244,6,3,646240,Rafael Devers,608331,Max Fried,1,Bot,1,"656305,-,-",single,single,0-0,0-0,0-0,0-0,1,False
+823244,7,5,642715,Willy Adames,608331,Max Fried,1,Bot,1,"646240,-,656305",strikeout,strikeout,0-0,0-0,0-0,0-0,2,False
+823244,8,1,808982,Jung Hoo Lee,608331,Max Fried,1,Bot,2,"646240,-,656305",field_out,field_out,0-0,0-0,0-0,0-0,3,False
+823244,9,1,700250,Ben Rice,657277,Logan Webb,2,Top,0,"-,-,-",field_out,field_out,0-0,0-0,0-0,0-0,1,False
+823244,10,2,519317,Giancarlo Stanton,657277,Logan Webb,2,Top,1,"-,-,-",single,single,0-0,0-0,0-0,0-0,1,False
+823244,11,1,665862,Jazz Chisholm Jr.,657277,Logan Webb,2,Top,1,"519317,-,-",hit_by_pitch,hit_by_pitch,0-0,0-0,0-0,0-0,1,False
+823244,12,3,676609,José Caballero,657277,Logan Webb,2,Top,1,"665862,519317,-",single,single,0-0,0-0,1-0,1-0,1,False
+823244,13,3,641857,Ryan McMahon,657277,Logan Webb,2,Top,1,"-,676609,665862",single,single,1-0,1-0,3-0,3-0,1,False
+823244,14,1,669224,Austin Wells,657277,Logan Webb,2,Top,1,"641857,-,-",single,single,3-0,3-0,3-0,3-0,1,False
+823244,15,1,663757,Trent Grisham,657277,Logan Webb,2,Top,1,"669224,641857,-",triple,triple,3-0,3-0,5-0,5-0,1,False
+823244,16,5,592450,Aaron Judge,657277,Logan Webb,2,Top,1,"-,-,663757",strikeout,strikeout,5-0,5-0,5-0,5-0,2,False
+823244,17,4,641355,Cody Bellinger,657277,Logan Webb,2,Top,2,"-,-,663757",strikeout,strikeout,5-0,5-0,5-0,5-0,3,False
+823244,18,5,671218,Heliot Ramos,608331,Max Fried,2,Bot,0,"-,-,-",strikeout,strikeout,5-0,5-0,5-0,5-0,1,False
+823244,19,5,669477,Casey Schmitt,608331,Max Fried,2,Bot,1,"-,-,-",hit_by_pitch,hit_by_pitch,5-0,5-0,5-0,5-0,1,False
+823244,20,5,672275,Patrick Bailey,608331,Max Fried,2,Bot,1,"669477,-,-",strikeout,strikeout,5-0,5-0,5-0,5-0,2,False
+823244,21,5,664056,Harrison Bader,608331,Max Fried,2,Bot,2,"669477,-,-",strikeout,strikeout,5-0,5-0,5-0,5-0,3,False
+823244,22,5,700250,Ben Rice,657277,Logan Webb,3,Top,0,"-,-,-",strikeout,strikeout,5-0,5-0,5-0,5-0,1,False
+823244,23,2,519317,Giancarlo Stanton,657277,Logan Webb,3,Top,1,"-,-,-",field_out,field_out,5-0,5-0,5-0,5-0,2,False
+823244,24,3,665862,Jazz Chisholm Jr.,657277,Logan Webb,3,Top,2,"-,-,-",field_out,field_out,5-0,5-0,5-0,5-0,3,False
+823244,25,8,650333,Luis Arraez,608331,Max Fried,3,Bot,0,"-,-,-",field_out,field_out,5-0,5-0,5-0,5-0,1,False
+823244,26,3,656305,Matt Chapman,608331,Max Fried,3,Bot,1,"-,-,-",field_out,field_out,5-0,5-0,5-0,5-0,2,False
+823244,27,1,646240,Rafael Devers,608331,Max Fried,3,Bot,2,"-,-,-",field_out,field_out,5-0,5-0,5-0,5-0,3,False
+823244,28,3,676609,José Caballero,657277,Logan Webb,4,Top,0,"-,-,-",field_out,field_out,5-0,5-0,5-0,5-0,1,False
+823244,29,6,641857,Ryan McMahon,657277,Logan Webb,4,Top,1,"-,-,-",walk,walk,5-0,5-0,5-0,5-0,1,False
+823244,30,3,669224,Austin Wells,657277,Logan Webb,4,Top,1,"641857,-,-",single,single,5-0,5-0,5-0,5-0,1,False
+823244,31,6,663757,Trent Grisham,657277,Logan Webb,4,Top,1,"669224,641857,-",field_out,field_out,5-0,5-0,5-0,5-0,2,False
+823244,32,5,592450,Aaron Judge,657277,Logan Webb,4,Top,2,"669224,641857,-",strikeout,strikeout,5-0,5-0,5-0,5-0,3,False
+823244,33,5,642715,Willy Adames,608331,Max Fried,4,Bot,0,"-,-,-",field_out,field_out,5-0,5-0,5-0,5-0,1,False
+823244,34,3,808982,Jung Hoo Lee,608331,Max Fried,4,Bot,1,"-,-,-",field_out,field_out,5-0,5-0,5-0,5-0,2,False
+823244,35,4,671218,Heliot Ramos,608331,Max Fried,4,Bot,2,"-,-,-",single,single,5-0,5-0,5-0,5-0,2,False
+823244,36,2,669477,Casey Schmitt,608331,Max Fried,4,Bot,2,"671218,-,-",force_out,force_out,5-0,5-0,5-0,5-0,3,False
+823244,37,1,641355,Cody Bellinger,657277,Logan Webb,5,Top,0,"-,-,-",single,single,5-0,5-0,5-0,5-0,0,False
+823244,38,1,700250,Ben Rice,657277,Logan Webb,5,Top,0,"641355,-,-",single,single,5-0,5-0,5-0,5-0,0,False
+823244,39,2,519317,Giancarlo Stanton,657277,Logan Webb,5,Top,0,"700250,-,641355",single,single,5-0,5-0,6-0,6-0,0,False
+823244,40,3,665862,Jazz Chisholm Jr.,657277,Logan Webb,5,Top,0,"519317,700250,-",force_out,force_out,6-0,6-0,7-0,7-0,1,False
+823244,41,3,676609,José Caballero,657277,Logan Webb,5,Top,1,"665862,-,-",field_out,field_out,7-0,7-0,7-0,7-0,2,False
+823244,42,5,641857,Ryan McMahon,657277,Logan Webb,5,Top,2,"665862,-,-",strikeout,strikeout,7-0,7-0,7-0,7-0,3,False
+823244,43,6,672275,Patrick Bailey,608331,Max Fried,5,Bot,0,"-,-,-",field_out,field_out,7-0,7-0,7-0,7-0,1,False
+823244,44,1,664056,Harrison Bader,608331,Max Fried,5,Bot,1,"-,-,-",field_out,field_out,7-0,7-0,7-0,7-0,2,False
+823244,45,2,650333,Luis Arraez,608331,Max Fried,5,Bot,2,"-,-,-",field_out,field_out,7-0,7-0,7-0,7-0,3,False
+823244,46,9,669224,Austin Wells,676775,Keaton Winn,6,Top,0,"-,-,-",walk,walk,7-0,7-0,7-0,7-0,0,False
+823244,47,1,663757,Trent Grisham,676775,Keaton Winn,6,Top,0,"669224,-,-",field_out,field_out,7-0,7-0,7-0,7-0,1,False
+823244,48,6,592450,Aaron Judge,676775,Keaton Winn,6,Top,1,"669224,-,-",strikeout,strikeout,7-0,7-0,7-0,7-0,2,False
+823244,49,3,641355,Cody Bellinger,676775,Keaton Winn,6,Top,2,"669224,-,-",strikeout,strikeout,7-0,7-0,7-0,7-0,3,False
+823244,50,4,656305,Matt Chapman,608331,Max Fried,6,Bot,0,"-,-,-",field_out,field_out,7-0,7-0,7-0,7-0,1,False
+823244,51,3,646240,Rafael Devers,608331,Max Fried,6,Bot,1,"-,-,-",field_out,field_out,7-0,7-0,7-0,7-0,2,False
+823244,52,2,642715,Willy Adames,608331,Max Fried,6,Bot,2,"-,-,-",field_out,field_out,7-0,7-0,7-0,7-0,3,False
+823244,53,5,700250,Ben Rice,664141,JT Brubaker,7,Top,0,"-,-,-",walk,walk,7-0,7-0,7-0,7-0,0,False
+823244,54,5,519317,Giancarlo Stanton,664141,JT Brubaker,7,Top,0,"700250,-,-",strikeout,strikeout,7-0,7-0,7-0,7-0,1,False
+823244,55,1,665862,Jazz Chisholm Jr.,664141,JT Brubaker,7,Top,1,"700250,-,-",single,single,7-0,7-0,7-0,7-0,1,False
+823244,56,2,676609,José Caballero,664141,JT Brubaker,7,Top,1,"665862,700250,-",grounded_into_double_play,grounded_into_double_play,7-0,7-0,7-0,7-0,3,False
+823244,57,4,808982,Jung Hoo Lee,608331,Max Fried,7,Bot,0,"-,-,-",field_out,field_out,7-0,7-0,7-0,7-0,1,False
+823244,58,5,671218,Heliot Ramos,656234,Jake Bird,7,Bot,1,"-,-,-",strikeout,strikeout,7-0,7-0,7-0,7-0,2,False
+823244,59,2,669477,Casey Schmitt,656234,Jake Bird,7,Bot,2,"-,-,-",field_out,field_out,7-0,7-0,7-0,7-0,3,False
+823244,60,4,641857,Ryan McMahon,664141,JT Brubaker,8,Top,0,"-,-,-",strikeout,strikeout,7-0,7-0,7-0,7-0,1,False
+823244,61,1,669224,Austin Wells,664141,JT Brubaker,8,Top,1,"-,-,-",field_out,field_out,7-0,7-0,7-0,7-0,2,False
+823244,62,4,663757,Trent Grisham,664141,JT Brubaker,8,Top,2,"-,-,-",field_out,field_out,7-0,7-0,7-0,7-0,3,False
+823244,63,1,672275,Patrick Bailey,687396,Brent Headrick,8,Bot,0,"-,-,-",field_out,field_out,7-0,7-0,7-0,7-0,1,False
+823244,64,4,664056,Harrison Bader,687396,Brent Headrick,8,Bot,1,"-,-,-",strikeout,strikeout,7-0,7-0,7-0,7-0,2,False
+823244,65,1,650333,Luis Arraez,687396,Brent Headrick,8,Bot,2,"-,-,-",single,single,7-0,7-0,7-0,7-0,2,False
+823244,66,5,656305,Matt Chapman,687396,Brent Headrick,8,Bot,2,"650333,-,-",walk,walk,7-0,7-0,7-0,7-0,2,False
+823244,67,4,646240,Rafael Devers,687396,Brent Headrick,8,Bot,2,"656305,650333,-",field_out,field_out,7-0,7-0,7-0,7-0,3,False
+823244,68,1,592450,Aaron Judge,668873,Caleb Kilian,9,Top,0,"-,-,-",field_out,field_out,7-0,7-0,7-0,7-0,1,False
+823244,69,5,641355,Cody Bellinger,668873,Caleb Kilian,9,Top,1,"-,-,-",field_out,field_out,7-0,7-0,7-0,7-0,2,False
+823244,70,4,700250,Ben Rice,668873,Caleb Kilian,9,Top,2,"-,-,-",strikeout,strikeout,7-0,7-0,7-0,7-0,3,False
+823244,71,2,642715,Willy Adames,666808,Camilo Doval,9,Bot,0,"-,-,-",field_error,field_error,7-0,7-0,7-0,7-0,0,False
+823244,72,5,808982,Jung Hoo Lee,666808,Camilo Doval,9,Bot,0,"642715,-,-",field_out,field_out,7-0,7-0,7-0,7-0,1,False
+823244,73,5,671218,Heliot Ramos,666808,Camilo Doval,9,Bot,1,"642715,-,-",field_out,field_out,7-0,7-0,7-0,7-0,2,False
+823244,74,1,669477,Casey Schmitt,666808,Camilo Doval,9,Bot,2,"-,-,642715",field_out,field_out,7-0,7-0,7-0,7-0,3,False

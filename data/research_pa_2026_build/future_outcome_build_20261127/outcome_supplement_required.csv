@@ -1,0 +1,7 @@
+needed_information,hypotheses,priority,games,affected_records,potential_upper_bound,available_now,official_source,restriction
+official_play_events_runners,"7,9,17,24,25,29,30–36",high,1878,142090,142090,仮説別の交差件数を対応表に記載,MLB play-by-play / scoring records,該当起点・状態が確認できた観測に限定
+official_stranded_runners,7,high,1980,33464,33464,仮説別の交差件数を対応表に記載,MLB play-by-play / scoring records,該当起点・状態が確認できた観測に限定
+resolve_observation_interval_if_needed,"9,24,25,29,36",medium,2115,5479,5479,仮説別の交差件数を対応表に記載,MLB play-by-play / scoring records,該当起点・状態が確認できた観測に限定
+verified_end_6_WE,12,medium,2428,2428,2428,仮説別の交差件数を対応表に記載,時点確認済みWE,該当起点・状態が確認できた観測に限定
+野手登板の当日登録,全主分析,high,2428,148700,148700,35588,game-specific roster / full play events,対象可否または直後Sは保留
+イベント直後アウト・走者・得点,"6,9,13,14,17,24,25,29,31,32,34,35,36",high,2429,162570,162570,73560,game-specific roster / full play events,対象可否または直後Sは保留

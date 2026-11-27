@@ -1,0 +1,61 @@
+indicator,value,unit,denominator
+home_we_before,184288,observed PA,184288
+home_we_after,183650,observed PA,184288
+home_we_after_proxy,631,observed PA,184288
+wpa_home,183650,observed PA,184288
+re_before,184288,observed PA,184288
+re_after,75111,observed PA,184288
+re24,75111,observed PA,184288
+li_before,184288,observed PA,184288
+we_near_50_flag,35468,observed PA,184288
+li_low_sample_flag,46743,observed PA,184288
+li_extrapolation_flag,746,observed PA,184288
+LI_low,93027,observed PA,184288
+LI_medium,80250,observed PA,184288
+LI_high,11011,observed PA,184288
+LI_count,184288,PA,184288
+LI_mean,0.926563740048,PA,184288
+LI_std,0.691735726996,PA,184288
+LI_min,0.00791040401371,PA,184288
+LI_5%,0.0659162619164,PA,184288
+LI_25%,0.462150354322,PA,184288
+LI_50%,0.843129275252,PA,184288
+LI_75%,1.21829277216,PA,184288
+LI_95%,2.13069316988,PA,184288
+LI_99%,3.3323768189,PA,184288
+LI_max,7.17969946096,PA,184288
+event_re24,75111,anchors including overlapping intervals,241804
+event_event_post_re,61390,anchors including overlapping intervals,241804
+event_interval_re24,5674,anchors including overlapping intervals,241804
+event_event_re24_verified_cause,61,anchors including overlapping intervals,241804
+event_interval_we_change,5674,anchors including overlapping intervals,241804
+event_wpa_batting,183650,anchors including overlapping intervals,241804
+wpa_last_1pa,179237,observed PA,184288
+li_last_1pa,179430,observed PA,184288
+re24_last_1pa,70692,observed PA,184288
+low_sample_in_last_1pa,44785,observed PA,184288
+complete_last_1pa,179430,observed PA,184288
+wpa_last_3pa,169159,observed PA,184288
+li_last_3pa,169714,observed PA,184288
+re24_last_3pa,38892,observed PA,184288
+low_sample_in_last_3pa,75985,observed PA,184288
+complete_last_3pa,169714,observed PA,184288
+wpa_last_5pa,159085,observed PA,184288
+li_last_5pa,159966,observed PA,184288
+re24_last_5pa,36656,observed PA,184288
+low_sample_in_last_5pa,94297,observed PA,184288
+complete_last_5pa,159966,observed PA,184288
+six_exact,2419,games reaching end of sixth,2428
+six_proxy_only,9,games reaching end of sixth,2428
+six_both,2419,games reaching end of sixth,2428
+six_exact_near,309,games reaching end of sixth,2428
+six_proxy_near,310,games reaching end of sixth,2428
+six_disagreement,0,games reaching end of sixth,2428
+nonterminal_nonzero_delta,434408,rows / PA / games / halves as named,
+within_PA_WE_varies,149605,rows / PA / games / halves as named,
+candidate_next_discrepancy,284,rows / PA / games / halves as named,
+first_plus_last_delta_next_discrepancy,144597,rows / PA / games / halves as named,
+sum_pitch_delta_PA_WPA_discrepancy,432,rows / PA / games / halves as named,
+unattributed_game_WPA_nonzero,564,rows / PA / games / halves as named,
+RE24_full_half_known,9423,rows / PA / games / halves as named,
+RE24_half_residual_nonzero,46,rows / PA / games / halves as named,

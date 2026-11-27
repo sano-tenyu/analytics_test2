@@ -1,0 +1,44 @@
+check,checked,errors
+PA keys,184288,0
+unique PA,184288,0
+prior_pa_1,184288,0
+hits_last_1pa,184288,0
+half_hits_last_1pa,184288,0
+prior_pa_3,184288,0
+hits_last_3pa,184288,0
+half_hits_last_3pa,184288,0
+prior_pa_5,184288,0
+hits_last_5pa,184288,0
+half_hits_last_5pa,184288,0
+C原列一致,1,0
+C原列一致,1,0
+C原列一致,1,0
+C原列一致,1,0
+C原列一致,1,0
+C原列一致,1,0
+C原列一致,1,0
+C原列一致,1,0
+C原列一致,1,0
+C原列一致,1,0
+C原列一致,1,0
+C原列一致,1,0
+C原列一致,1,0
+C原列一致,1,0
+C原列一致,1,0
+C原列一致,1,0
+C原列一致,1,0
+C原列一致,1,0
+C原列一致,1,0
+preserved rows,1,0
+actual pitches,1,0
+score supplements,1,0
+game score totals,1,0
+再読込 half_inning_summary_2026,1,0
+再読込 half_inning_start_history_2026,1,0
+再読込 score_path_history_2026,1,0
+再読込 game_end_6th_history_2026,1,0
+再読込 event_transition_history_2026,1,0
+再読込 intervention_history_2026,1,0
+再読込 history_event_anchors_2026,1,0
+再読込 hypothesis_feature_mapping,1,0
+input hashes,1,0

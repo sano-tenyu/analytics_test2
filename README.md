@@ -116,3 +116,54 @@ VS Codeのエクスプローラーから `data/top2_plate_appearances.csv` を�
 2回表の5得点は観察例です。「流れ」の検証では、打席開始前のイニング・点差・アウト・走者状況などが似ていて、直前の履歴が異なる場面を複数試合から集め、次の打席の結果や初球の行動を比較します。比較に使う履歴は対象打席より前の情報だけで作ります。今回のCSVにはその準備に使う列を残しています。絶対値のREやLIはこのスクリプトでは計算しません。
 
 [未来創造研究メモ・指定タブ](https://docs.google.com/document/d/1y6xWBuK8Ttfdc3l_cH34oi5sRvEne4qyAcx2y6u-CC4/edit?tab=t.gkjqsvimbdss)
+
+## 2026年レギュラーシーズンの研究記録（作業Eまで）
+
+シーズンの取得後、716,792件のStatcast観測を184,288打席にまとめ、現在状態S・過去履歴H・未来結果Yを作成しました。完了打席は183,849件です。次の作業はE-2の不足データ補完です。
+
+| 工程 | コード・記録 | 確認できる結果 |
+|---|---|---|
+| 取得・初期監査 | [シーズン取得手順](README_statcast_season.md) | [生CSVの監査](research_audits/statcast_audit/Statcast監査レポート.md)・[開幕戦74打席の照合](research_audits/pa_audit/投球・打席集約_検証レポート.md) |
+| 研究用打席表 | [打席表を作成](data/research_pa_2026_build/build_research_pa.py) | [打席と途中イベントの集約結果](data/research_pa_2026_build/pa_build_audit_report.md) |
+| A　品質確認・補完 | [品質確認コード](data/research_pa_2026_build/quality_checked_20261127/quality_check.py) | [得点不連続41区間・打席番号欠番38件の監査](data/research_pa_2026_build/quality_checked_20261127/pa_quality_audit_report.md) |
+| B　打席の時系列 | [打席順を作成](data/research_pa_2026_build/sequence_build_20261127/build_pa_sequence.py) | [完了・未完了打席の扱い](data/research_pa_2026_build/sequence_build_20261127/pa_sequence_audit_report.md) |
+| C　現在状態S | [開始状態を作成](data/research_pa_2026_build/state_build_20261127/build_current_state.py) | [開始状態の検証](data/research_pa_2026_build/state_build_20261127/state_build_audit_report.md) |
+| D-1　過去履歴H | [履歴を作成](data/research_pa_2026_build/history_build_20261127/build_past_history.py) | [直前の打席・イニング履歴の検証](data/research_pa_2026_build/history_build_20261127/history_build_audit_report.md) |
+| D-2　未来結果Y | [未来結果を作成](data/research_pa_2026_build/future_outcome_build_20261127/build_future_outcome.py) | [未来の打席・イニング・勝敗の検証](data/research_pa_2026_build/future_outcome_build_20261127/outcome_build_audit_report.md) |
+| E　WE・WPA・RE・RE24・LI | [指標を作成](data/research_pa_2026_build/metric_build_20261127/build_metrics.py) | [監査報告](data/research_pa_2026_build/metric_build_20261127/metric_build_audit_report.md)・[開幕戦の推移図](data/research_pa_2026_build/metric_build_20261127/figures/game_823244.svg) |
+
+### 結果の読み方
+
+作業Eの判定は **B**。開始WE・RE・LIは全184,288観測打席で利用できます。完了打席のうちWPAは183,650件、RE24は75,111件です。終了状態が不明な打席のRE24は空欄です。開幕戦2回表の打席15では、三塁打で2得点し、攻撃側WEが80.1%から90.9%になりました。[サンプル照合表](data/research_pa_2026_build/metric_build_20261127/metric_sample_validation_2026.csv)
+
+仮説12では6回裏終了WEを2,419試合で確認し、45〜55%に309試合が該当しました。9試合は代理値のみです。E-2では終了アウト・走者状態、野手登板の判定、未確定の6回終了WEを優先します。[補完一覧](data/research_pa_2026_build/metric_build_20261127/metric_supplement_required.csv)
+
+既存のS・H・Yと作業Eの打席表は `game_pk` と `at_bat_number` で結合します。途中イベントは一打席に複数あり得ます。[データ辞書](data/research_pa_2026_build/metric_build_20261127/data_dictionary.md)
+
+### VS Codeでの再計算
+
+完成したCSV・図・メモはそのまま開けます。再計算すると各工程のフォルダ内に結果を書き出します。取得用の既存環境とは別に、研究コードを実行したPython 3.12系と依存ライブラリを使う手順です。新しくクローンした場合は、先に `git lfs pull` で大容量CSVを展開してください。
+
+```sh
+python3.12 -m venv .venv-research
+source .venv-research/bin/activate
+python -m pip install -r requirements-research.txt
+study=data/research_pa_2026_build
+python "$study/metric_build_20261127/build_metrics.py"
+```
+
+全工程を再計算する場合は、プロジェクトのルートで上記の環境を有効にし、次の順に実行します。保存済みの公式プレー記録は各 `pbp_cache` にあります。
+
+```sh
+study=data/research_pa_2026_build
+python "$study/build_research_pa.py"
+python "$study/write_build_report.py"
+python "$study/quality_checked_20261127/prepare.py"
+python "$study/quality_checked_20261127/quality_check.py"
+python "$study/quality_checked_20261127/verify_and_report.py"
+python "$study/sequence_build_20261127/build_pa_sequence.py"
+python "$study/state_build_20261127/build_current_state.py"
+python "$study/history_build_20261127/build_past_history.py"
+python "$study/future_outcome_build_20261127/build_future_outcome.py"
+python "$study/metric_build_20261127/build_metrics.py"
+```

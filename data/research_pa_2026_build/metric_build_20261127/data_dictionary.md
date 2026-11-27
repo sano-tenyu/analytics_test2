@@ -1,0 +1,26 @@
+# 作業Eのデータ辞書
+
+## 読み込みと結合
+
+research_pa_2026_shy_metrics.csv は1行1観測打席の結合索引。親フォルダの future_outcome_build_20261127/research_pa_2026_shy.csv、state_build_20261127/current_state_S_2026.csv、history_build_20261127/past_history_H_2026.csv、future_outcome_build_20261127/future_outcome_Y_2026.csv と作業Eの現在・履歴・結果表を game_pk と at_bat_number で一対一結合する。重複列は使う列を指定する。既存SHYに含まれる旧we_afterは作業Eの確認済みhome_we_afterと区別する。走者状態は文字列で読み、一・二・三塁の順に1/0。空欄は未確認・対象外・履歴不足。0は観測値または定義によるゼロ。
+
+## 指標の単位と使い方
+
+- game_split は1試合1行。fold_id は学習から除外した組。検証・最終の−1は全学習表を適用する。試合・イベントもgame_pkで同じ区分を引く。
+- current_state_metrics は最初に観測された球・自動判定の直前。weは0～1、reは得点単位、liは無次元。現在PAの変化量は結果表に置く。
+- we_wpa は開始・終了・変化量の4視点。raw_terminal_candidateは最終観測値＋その行のdelta。代理値は次の開始観測で、確定終了と別列。terminal_game_resultのみ最終勝者の確率1。start_to_next_home_changeは両開始点の間の全変化。raw_pitch_delta_sumは検算用。
+- game_end_6th_we は6回終了に到達した試合×チーム。confirmedはStatcastモデル内の照合。official_boundary列は公式プレー記録による境界確認。WE数値自体の独立記録ではない。45%と55%を含む。未確認の場合の範囲判定は空欄。
+- re24_state_matrix は学習条件・除外fold×状態。sample_countは該当状態から始まる打席数。残得点はその打席を含む攻撃終了までの実得点。標準表はregulation_three_outs。actual_endは1～9回に実際の終了を含む。extra_inningsは補助表。eligible_known_pitcherの乏しい状態は学習打席ゼロ。信頼区間は試合クラスターの標準誤差。
+- re_re24_pa は打席単位。end_zeroは攻撃終了。runs_in_pa は攻撃側の最終得点−開始得点。re24 は同じ推定表の終了RE−開始RE＋打席内得点。結果の不明値を合計の0にしない。
+- li_state_estimation は状態別学習件数、試合数、生平均、親区分、全体分母と平滑化LI。li_pa は付与先の予測、状態件数、低標本・外挿フラグ。子セル0件なら親推定を採用。li_high_flag はLI≧2、lowは0.85未満。30件未満は低標本。
+- event_we_wpa、re24_event はevent_idとunitで結合。whole_PAは同一打席への参照。event_anchorはD-2の分析起点。observed_pitch_intervalは二つの観測の直前同士。event_post_reは確認できた直後の状態から求めた推定値。interval_re24は区間得点＋終了RE−開始RE。event_re24_verified_causeは指定走塁事象の原因・観測区間を両方確認した部分集合。時間の重なる行の値は合計しない。
+- history_metrics のlast_Npaは同一攻撃チームの直前N完了打席。same_halfはその全てが現在の半回にある場合。wpa・re24は和、li_last_Npaは平均。max_negativeは最も大きい下落を負の値で返し、該当なしは0。partial_sumは既知打席のみの和。known_count・available_pa_count・required_pa_countを併用する。complete_window は過去の観測数がそろうことを表す。proxy_used_countは代理を許可しない仕様で、窓がそろえば0。interval_we_changeは指定先行PA開始から現在PA開始まで、攻守両方を含む現在攻撃チーム視点。
+- defense_wpa_last_Npaは現在攻撃チームが直前に守ったN完了打席のWPA。prev_def_half_wpaは守備視点、prev_def_half_re24や打撃結果カウントは相手が攻撃した半回の攻撃側の値。prev_off_halfは自軍の前回攻撃。high_li_reachは安打・非敬遠四球・死球、high_li_errorは失策出塁。確認不足の結果を要求する窓は空欄。PA完了間の走塁・得点はPAの和に含まれない場合がある。
+- research_pa_2026_shy_metrics のmetric_main_analysis_eligibleはSの主分析対象条件と主要開始値の可用性。野手登板の保留は空欄。結果・履歴の可用性は指標別に追加判断する。低標本と外挿、利用不能と適用外は別管理。
+- wpa_game_reconciliation・re24_half_reconciliationは試合／半回の合計検算。re24_statcast_comparisonは同じ1球区間の別モデル比較。li_method_validationは生の状態平均と平滑化の誤差と評価可能数を併記。event_missing_by_kindは未確認の起点分類、input_integrityは主要入力のハッシュ。
+- we_calibration・we_evaluation・re_validation・li_validationは検証用試合だけの精度表。metric_summaryは全体の可用性と品質集計。metric_feature_listは主な変数の台帳。metric_validationは検算。metric_sample_validationは打席と途中区間のサンプル。hypothesis_metric_mappingは36仮説の準備状況。metric_supplement_requiredは追加資料の優先順位と件数。
+- figures のSVGはブラウザで表示できる。接戦・大差例は学習集合から選んだ。開幕戦図はブルーがホームの得点・WE・WPA、RE・RE24は各攻撃側。点の説明に打席番号と結果を収録。欠損位置のWPA・RE24は空欄。
+
+## 再作成
+
+Python 3 と pandas、numpy を使用。作業Eフォルダにある build_metrics.py を実行する。iCloudの既存入力を読み、スクリプトと同じフォルダへCSV・図・監査報告を出力する。

@@ -1,0 +1,14 @@
+{
+  "original_columns_unchanged": true,
+  "protected_file_hashes_unchanged": true,
+  "raw_pa_all_rows_match": true,
+  "raw_pitch_key_duplicates": 0,
+  "raw_pitch_number_sequence_errors": 0,
+  "score_supplement_unique": true,
+  "score_intervals_all_reconciled": true,
+  "sample_rows": 39,
+  "sample_mismatches": 0,
+  "multi_overlap": 2,
+  "noncompleted_scoring_events": 5,
+  "verified_at": "2026-11-27"
+}

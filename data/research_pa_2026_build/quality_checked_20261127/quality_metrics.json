@@ -1,0 +1,121 @@
+{
+  "baseline": {
+    "rows": 184288,
+    "games": 2429,
+    "date_range": [
+      "2026-03-25",
+      "2026-09-27"
+    ],
+    "duplicate_keys": 0,
+    "statuses": {
+      "completed": 183849,
+      "truncated": 329,
+      "terminal_event_missing": 110
+    },
+    "unknown": 0,
+    "events_missing": 110,
+    "multi_pitcher": 47,
+    "multi_batter": 23,
+    "start_missing": {
+      "game_date": 0,
+      "inning": 0,
+      "inning_topbot": 0,
+      "batter_start": 0,
+      "pitcher_start": 0,
+      "stand": 0,
+      "p_throws": 0,
+      "outs_before": 0,
+      "home_score_before": 0,
+      "away_score_before": 0,
+      "bat_score_before": 0,
+      "fld_score_before": 0,
+      "score_diff_before": 0,
+      "we_before": 0,
+      "home_we_before": 0,
+      "runner_state_before": 0
+    },
+    "inning": {
+      "1": 20810,
+      "2": 20397,
+      "3": 20700,
+      "4": 20613,
+      "5": 20866,
+      "6": 20837,
+      "7": 20823,
+      "8": 21103,
+      "9": 15792,
+      "10": 1693,
+      "11": 458,
+      "12": 166,
+      "13": 30
+    },
+    "event_rows": 5990,
+    "sample_rows": 47,
+    "gaps": 38,
+    "score_intervals": 41,
+    "score_home": 22,
+    "score_away": 19,
+    "score_within_pa": 25,
+    "score_between_pa": 16,
+    "target_games": 551,
+    "cached_games": 30
+  },
+  "rows": 184288,
+  "analysis_eligible": 183781,
+  "excluded": 507,
+  "exclusion_rate": 0.0027511286681715574,
+  "exclusion_counts": {
+    "truncated": 329,
+    "terminal_event_missing": 110,
+    "multi_pitcher": 47,
+    "multi_batter": 23,
+    "unresolved_gap": 0,
+    "unresolved_score": 0,
+    "missing_start_state": 0,
+    "missing_score_state": 0,
+    "official_conflict": 0,
+    "special_case_unresolved": 0,
+    "unknown_status": 0
+  },
+  "purpose_counts": {
+    "count_as_completed_pa_for_sequence": 183849,
+    "eligible_pa_outcome_analysis": 183826,
+    "eligible_batter_behavior_analysis": 183826,
+    "eligible_pitcher_behavior_analysis": 183802,
+    "eligible_history_sequence": 183849,
+    "eligible_score_history_analysis": 183849
+  },
+  "gap_classes": {
+    "non_pitch_event": 38
+  },
+  "score_classes": {
+    "non_pitch_run": 25,
+    "baserunning_event": 16
+  },
+  "truncated_classes": {
+    "inning_end": 327,
+    "other": 2
+  },
+  "terminal_missing_classes": {
+    "inning_ended_by_baserunning": 110
+  },
+  "multi_pitcher_classes": {
+    "substitution_verified": 47
+  },
+  "multi_batter_classes": {
+    "substitution_verified": 23
+  },
+  "official_games": 551,
+  "official_checked_pa": 42198,
+  "official_conflicts": 0,
+  "needs_manual_review": 23,
+  "batter_credit_unknown": 23,
+  "supplemental_scoring_rows": 41,
+  "sample_rows": 39,
+  "sample_raw_pa_mismatches": 0,
+  "protected_hashes_unchanged": {
+    "/Users/tenyu/Library/Mobile Documents/com~apple~CloudDocs/dataのコピー/statcast_2026_regular_season_raw.csv": true,
+    "/Users/tenyu/Library/Mobile Documents/com~apple~CloudDocs/dataのコピー/research_pa_2026_build/research_pa_2026.csv": true,
+    "/Users/tenyu/Library/Mobile Documents/com~apple~CloudDocs/dataのコピー/research_pa_2026_build/pa_events_2026.csv": true
+  }
+}
