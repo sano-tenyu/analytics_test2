@@ -1,0 +1,34 @@
+[
+  {
+    "file": "pa_end_state_supplemented_2026.csv",
+    "identical": true
+  },
+  {
+    "file": "we_wpa_supplemented_2026.csv",
+    "identical": true
+  },
+  {
+    "file": "re24_pa_rebuilt_2026.csv",
+    "identical": true
+  },
+  {
+    "file": "history_metrics_rebuilt_2026.csv",
+    "identical": true
+  },
+  {
+    "file": "analysis_eligibility_2026.csv",
+    "identical": true
+  },
+  {
+    "file": "position_player_pitching_2026.csv",
+    "identical": true
+  },
+  {
+    "file": "event_state_supplemented_2026.csv",
+    "identical": true
+  },
+  {
+    "file": "runner_advance_supplemented_2026.csv",
+    "identical": true
+  }
+]

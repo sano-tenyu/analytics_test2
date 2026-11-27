@@ -2,3 +2,13 @@
 __pycache__/
 
 .venv-research/
+
+.DS_Store
+
+config/paths.local.json
+
+output/
+
+data/research_pa_2026_build/supplement_build_*/
+
+**/official_cache/
