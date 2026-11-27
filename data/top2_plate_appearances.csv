@@ -1,0 +1,10 @@
+﻿at_bat_number,inning,inning_topbot,batter,pitcher,event,description,away_score_before,home_score_before,away_score_after,home_score_after,runs_during_pa,outs_after
+9,2,Top,Ben Rice,Logan Webb,field_out,"Ben Rice grounds out, second baseman Luis Arraez to first baseman Casey Schmitt.",0,0,0,0,0,1
+10,2,Top,Giancarlo Stanton,Logan Webb,single,Giancarlo Stanton singles on a line drive to center fielder Harrison Bader.,0,0,0,0,0,1
+11,2,Top,Jazz Chisholm Jr.,Logan Webb,hit_by_pitch,Jazz Chisholm Jr. hit by pitch. Giancarlo Stanton to 2nd.,0,0,0,0,0,1
+12,2,Top,José Caballero,Logan Webb,single,José Caballero singles on a sharp line drive to left fielder Heliot Ramos. Giancarlo Stanton scores. Jazz Chisholm Jr. to 3rd. José Caballero to 2nd.,0,0,1,0,1,1
+13,2,Top,Ryan McMahon,Logan Webb,single,Ryan McMahon singles on a ground ball to center fielder Harrison Bader. Jazz Chisholm Jr. scores. José Caballero scores.,1,0,3,0,2,1
+14,2,Top,Austin Wells,Logan Webb,single,Austin Wells singles on a line drive to center fielder Harrison Bader. Ryan McMahon to 2nd.,3,0,3,0,0,1
+15,2,Top,Trent Grisham,Logan Webb,triple,Trent Grisham triples (1) on a sharp fly ball to right fielder Jung Hoo Lee. Ryan McMahon scores. Austin Wells scores.,3,0,5,0,2,1
+16,2,Top,Aaron Judge,Logan Webb,strikeout,Aaron Judge called out on strikes.,5,0,5,0,0,2
+17,2,Top,Cody Bellinger,Logan Webb,strikeout,Cody Bellinger strikes out swinging.,5,0,5,0,0,3

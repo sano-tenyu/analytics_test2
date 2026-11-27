@@ -1,0 +1,75 @@
+﻿at_bat_number,inning,inning_topbot,batter,pitcher,event,description,away_score_before,home_score_before,away_score_after,home_score_after,runs_during_pa,outs_after
+1,1,Top,Trent Grisham,Logan Webb,strikeout,Trent Grisham strikes out swinging.,0,0,0,0,0,1
+2,1,Top,Aaron Judge,Logan Webb,strikeout,Aaron Judge strikes out swinging.,0,0,0,0,0,2
+3,1,Top,Cody Bellinger,Logan Webb,field_out,Cody Bellinger flies out to left fielder Heliot Ramos.,0,0,0,0,0,3
+4,1,Bot,Luis Arraez,Max Fried,walk,Luis Arraez walks.,0,0,0,0,0,0
+5,1,Bot,Matt Chapman,Max Fried,force_out,"Matt Chapman grounds into a force out, shortstop José Caballero to second baseman Jazz Chisholm Jr. Luis Arraez out at 2nd. Matt Chapman to 1st.",0,0,0,0,0,1
+6,1,Bot,Rafael Devers,Max Fried,single,Rafael Devers singles on a fly ball to center fielder Trent Grisham. Matt Chapman to 3rd.,0,0,0,0,0,1
+7,1,Bot,Willy Adames,Max Fried,strikeout,Willy Adames strikes out swinging.,0,0,0,0,0,2
+8,1,Bot,Jung Hoo Lee,Max Fried,field_out,"Jung Hoo Lee grounds out sharply, second baseman Jazz Chisholm Jr. to first baseman Ben Rice.",0,0,0,0,0,3
+9,2,Top,Ben Rice,Logan Webb,field_out,"Ben Rice grounds out, second baseman Luis Arraez to first baseman Casey Schmitt.",0,0,0,0,0,1
+10,2,Top,Giancarlo Stanton,Logan Webb,single,Giancarlo Stanton singles on a line drive to center fielder Harrison Bader.,0,0,0,0,0,1
+11,2,Top,Jazz Chisholm Jr.,Logan Webb,hit_by_pitch,Jazz Chisholm Jr. hit by pitch. Giancarlo Stanton to 2nd.,0,0,0,0,0,1
+12,2,Top,José Caballero,Logan Webb,single,José Caballero singles on a sharp line drive to left fielder Heliot Ramos. Giancarlo Stanton scores. Jazz Chisholm Jr. to 3rd. José Caballero to 2nd.,0,0,1,0,1,1
+13,2,Top,Ryan McMahon,Logan Webb,single,Ryan McMahon singles on a ground ball to center fielder Harrison Bader. Jazz Chisholm Jr. scores. José Caballero scores.,1,0,3,0,2,1
+14,2,Top,Austin Wells,Logan Webb,single,Austin Wells singles on a line drive to center fielder Harrison Bader. Ryan McMahon to 2nd.,3,0,3,0,0,1
+15,2,Top,Trent Grisham,Logan Webb,triple,Trent Grisham triples (1) on a sharp fly ball to right fielder Jung Hoo Lee. Ryan McMahon scores. Austin Wells scores.,3,0,5,0,2,1
+16,2,Top,Aaron Judge,Logan Webb,strikeout,Aaron Judge called out on strikes.,5,0,5,0,0,2
+17,2,Top,Cody Bellinger,Logan Webb,strikeout,Cody Bellinger strikes out swinging.,5,0,5,0,0,3
+18,2,Bot,Heliot Ramos,Max Fried,strikeout,Heliot Ramos strikes out swinging.,5,0,5,0,0,1
+19,2,Bot,Casey Schmitt,Max Fried,hit_by_pitch,Casey Schmitt hit by pitch.,5,0,5,0,0,1
+20,2,Bot,Patrick Bailey,Max Fried,strikeout,Patrick Bailey called out on strikes.,5,0,5,0,0,2
+21,2,Bot,Harrison Bader,Max Fried,strikeout,Harrison Bader called out on strikes.,5,0,5,0,0,3
+22,3,Top,Ben Rice,Logan Webb,strikeout,Ben Rice called out on strikes.,5,0,5,0,0,1
+23,3,Top,Giancarlo Stanton,Logan Webb,field_out,"Giancarlo Stanton grounds out, second baseman Luis Arraez to first baseman Casey Schmitt.",5,0,5,0,0,2
+24,3,Top,Jazz Chisholm Jr.,Logan Webb,field_out,Jazz Chisholm Jr. grounds out to first baseman Casey Schmitt.,5,0,5,0,0,3
+25,3,Bot,Luis Arraez,Max Fried,field_out,"Luis Arraez grounds out, first baseman Ben Rice to pitcher Max Fried.",5,0,5,0,0,1
+26,3,Bot,Matt Chapman,Max Fried,field_out,Matt Chapman flies out to left fielder Cody Bellinger.,5,0,5,0,0,2
+27,3,Bot,Rafael Devers,Max Fried,field_out,"Rafael Devers grounds out, shortstop José Caballero to first baseman Ben Rice.",5,0,5,0,0,3
+28,4,Top,José Caballero,Logan Webb,field_out,"José Caballero grounds out, third baseman Matt Chapman to first baseman Casey Schmitt.",5,0,5,0,0,1
+29,4,Top,Ryan McMahon,Logan Webb,walk,Ryan McMahon walks.,5,0,5,0,0,1
+30,4,Top,Austin Wells,Logan Webb,single,Austin Wells singles on a sharp ground ball to right fielder Jung Hoo Lee. Ryan McMahon to 2nd.,5,0,5,0,0,1
+31,4,Top,Trent Grisham,Logan Webb,field_out,Trent Grisham flies out to center fielder Harrison Bader.,5,0,5,0,0,2
+32,4,Top,Aaron Judge,Logan Webb,strikeout,Aaron Judge strikes out on a foul tip.,5,0,5,0,0,3
+33,4,Bot,Willy Adames,Max Fried,field_out,Willy Adames flies out to center fielder Trent Grisham.,5,0,5,0,0,1
+34,4,Bot,Jung Hoo Lee,Max Fried,field_out,Jung Hoo Lee flies out to center fielder Trent Grisham.,5,0,5,0,0,2
+35,4,Bot,Heliot Ramos,Max Fried,single,Heliot Ramos singles on a line drive to right fielder Aaron Judge.,5,0,5,0,0,2
+36,4,Bot,Casey Schmitt,Max Fried,force_out,"Casey Schmitt grounds into a force out, shortstop José Caballero to second baseman Jazz Chisholm Jr. Heliot Ramos out at 2nd.",5,0,5,0,0,3
+37,5,Top,Cody Bellinger,Logan Webb,single,Cody Bellinger singles on a line drive to right fielder Jung Hoo Lee.,5,0,5,0,0,0
+38,5,Top,Ben Rice,Logan Webb,single,Ben Rice singles on a sharp ground ball to center fielder Harrison Bader. Cody Bellinger to 3rd.,5,0,5,0,0,0
+39,5,Top,Giancarlo Stanton,Logan Webb,single,Giancarlo Stanton singles on a sharp line drive to center fielder Harrison Bader. Cody Bellinger scores. Ben Rice to 2nd.,5,0,6,0,1,0
+40,5,Top,Jazz Chisholm Jr.,Logan Webb,force_out,"Jazz Chisholm Jr. grounds into a force out, first baseman Casey Schmitt to shortstop Willy Adames. Ben Rice scores. Giancarlo Stanton out at 2nd. Jazz Chisholm Jr. to 1st. Throwing error by shortstop Willy Adames.",6,0,7,0,1,1
+41,5,Top,José Caballero,Logan Webb,field_out,José Caballero pops out to second baseman Luis Arraez.,7,0,7,0,0,2
+42,5,Top,Ryan McMahon,Logan Webb,strikeout,Ryan McMahon strikes out swinging.,7,0,7,0,0,3
+43,5,Bot,Patrick Bailey,Max Fried,field_out,"Patrick Bailey grounds out, second baseman Jazz Chisholm Jr. to first baseman Ben Rice.",7,0,7,0,0,1
+44,5,Bot,Harrison Bader,Max Fried,field_out,Harrison Bader pops out to second baseman Jazz Chisholm Jr.,7,0,7,0,0,2
+45,5,Bot,Luis Arraez,Max Fried,field_out,Luis Arraez grounds out to first baseman Ben Rice.,7,0,7,0,0,3
+46,6,Top,Austin Wells,Keaton Winn,walk,Austin Wells walks.,7,0,7,0,0,0
+47,6,Top,Trent Grisham,Keaton Winn,field_out,Trent Grisham lines out sharply to right fielder Jung Hoo Lee.,7,0,7,0,0,1
+48,6,Top,Aaron Judge,Keaton Winn,strikeout,Aaron Judge called out on strikes.,7,0,7,0,0,2
+49,6,Top,Cody Bellinger,Keaton Winn,strikeout,Cody Bellinger strikes out swinging.,7,0,7,0,0,3
+50,6,Bot,Matt Chapman,Max Fried,field_out,Matt Chapman lines out sharply to second baseman Jazz Chisholm Jr.,7,0,7,0,0,1
+51,6,Bot,Rafael Devers,Max Fried,field_out,Rafael Devers lines out sharply to right fielder Aaron Judge.,7,0,7,0,0,2
+52,6,Bot,Willy Adames,Max Fried,field_out,Willy Adames lines out sharply to right fielder Aaron Judge.,7,0,7,0,0,3
+53,7,Top,Ben Rice,JT Brubaker,walk,Ben Rice walks.,7,0,7,0,0,0
+54,7,Top,Giancarlo Stanton,JT Brubaker,strikeout,Giancarlo Stanton strikes out swinging.,7,0,7,0,0,1
+55,7,Top,Jazz Chisholm Jr.,JT Brubaker,single,Jazz Chisholm Jr. singles on a sharp line drive to right fielder Jung Hoo Lee. Ben Rice to 2nd.,7,0,7,0,0,1
+56,7,Top,José Caballero,JT Brubaker,grounded_into_double_play,"José Caballero grounds into a double play, shortstop Willy Adames to second baseman Luis Arraez to first baseman Casey Schmitt. Jazz Chisholm Jr. out at 2nd. José Caballero out at 1st.",7,0,7,0,0,3
+57,7,Bot,Jung Hoo Lee,Max Fried,field_out,Jung Hoo Lee lines out to left fielder Cody Bellinger.,7,0,7,0,0,1
+58,7,Bot,Heliot Ramos,Jake Bird,strikeout,Heliot Ramos strikes out swinging.,7,0,7,0,0,2
+59,7,Bot,Casey Schmitt,Jake Bird,field_out,"Casey Schmitt grounds out, second baseman Jazz Chisholm Jr. to first baseman Ben Rice.",7,0,7,0,0,3
+60,8,Top,Ryan McMahon,JT Brubaker,strikeout,Ryan McMahon strikes out swinging.,7,0,7,0,0,1
+61,8,Top,Austin Wells,JT Brubaker,field_out,Austin Wells flies out to center fielder Harrison Bader.,7,0,7,0,0,2
+62,8,Top,Trent Grisham,JT Brubaker,field_out,"Trent Grisham grounds out, second baseman Luis Arraez to first baseman Casey Schmitt.",7,0,7,0,0,3
+63,8,Bot,Patrick Bailey,Brent Headrick,field_out,Patrick Bailey flies out sharply to center fielder Trent Grisham.,7,0,7,0,0,1
+64,8,Bot,Harrison Bader,Brent Headrick,strikeout,Harrison Bader strikes out swinging.,7,0,7,0,0,2
+65,8,Bot,Luis Arraez,Brent Headrick,single,Luis Arraez singles on a ground ball to right fielder Aaron Judge.,7,0,7,0,0,2
+66,8,Bot,Matt Chapman,Brent Headrick,walk,Matt Chapman walks. Luis Arraez to 2nd.,7,0,7,0,0,2
+67,8,Bot,Rafael Devers,Brent Headrick,field_out,Rafael Devers flies out to center fielder Trent Grisham.,7,0,7,0,0,3
+68,9,Top,Aaron Judge,Caleb Kilian,field_out,"Aaron Judge grounds out, third baseman Matt Chapman to first baseman Casey Schmitt.",7,0,7,0,0,1
+69,9,Top,Cody Bellinger,Caleb Kilian,field_out,"Cody Bellinger grounds out, second baseman Luis Arraez to first baseman Casey Schmitt.",7,0,7,0,0,2
+70,9,Top,Ben Rice,Caleb Kilian,strikeout,Ben Rice strikes out swinging.,7,0,7,0,0,3
+71,9,Bot,Willy Adames,Camilo Doval,field_error,Willy Adames reaches on a fielding error by shortstop José Caballero.,7,0,7,0,0,0
+72,9,Bot,Jung Hoo Lee,Camilo Doval,field_out,Jung Hoo Lee lines out to center fielder Trent Grisham.,7,0,7,0,0,1
+73,9,Bot,Heliot Ramos,Camilo Doval,field_out,"Heliot Ramos grounds out, shortstop José Caballero to first baseman Ben Rice. Willy Adames to 3rd.",7,0,7,0,0,2
+74,9,Bot,Casey Schmitt,Camilo Doval,field_out,Casey Schmitt flies out to right fielder Aaron Judge.,7,0,7,0,0,3
