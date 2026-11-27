@@ -1,0 +1,129 @@
+{
+  "truncated_pa": 329,
+  "result_rows": 184178,
+  "completed_candidate_rows": 183849,
+  "WE_bat_inconsistency": 0,
+  "delta_RE_missing_equals_auto": true,
+  "inplay_type_disagree": [
+    {
+      "game_pk": 824294,
+      "at_bat_number": 25,
+      "events": "catcher_interf",
+      "type": "S",
+      "description": "hit_into_play"
+    },
+    {
+      "game_pk": 824533,
+      "at_bat_number": 67,
+      "events": "catcher_interf",
+      "type": "S",
+      "description": "hit_into_play"
+    },
+    {
+      "game_pk": 823394,
+      "at_bat_number": 11,
+      "events": "catcher_interf",
+      "type": "S",
+      "description": "hit_into_play"
+    },
+    {
+      "game_pk": 822822,
+      "at_bat_number": 32,
+      "events": "catcher_interf",
+      "type": "S",
+      "description": "hit_into_play"
+    },
+    {
+      "game_pk": 823783,
+      "at_bat_number": 20,
+      "events": "catcher_interf",
+      "type": "S",
+      "description": "hit_into_play"
+    },
+    {
+      "game_pk": 823531,
+      "at_bat_number": 2,
+      "events": "catcher_interf",
+      "type": "S",
+      "description": "hit_into_play"
+    },
+    {
+      "game_pk": 824747,
+      "at_bat_number": 9,
+      "events": "catcher_interf",
+      "type": "S",
+      "description": "hit_into_play"
+    },
+    {
+      "game_pk": 824898,
+      "at_bat_number": 33,
+      "events": "catcher_interf",
+      "type": "S",
+      "description": "hit_into_play"
+    },
+    {
+      "game_pk": 822949,
+      "at_bat_number": 32,
+      "events": "catcher_interf",
+      "type": "S",
+      "description": "hit_into_play"
+    }
+  ],
+  "completed_xwoba_missing": 1942,
+  "xwoba_missing_events": {
+    "sac_bunt": 682,
+    "intent_walk": 545,
+    "field_out": 375,
+    "truncated_pa": 329,
+    "single": 88,
+    "catcher_interf": 83,
+    "strikeout": 51,
+    "force_out": 35,
+    "walk": 33,
+    "grounded_into_double_play": 16,
+    "field_error": 11,
+    "home_run": 10,
+    "fielders_choice": 6,
+    "double": 6,
+    "hit_by_pitch": 1
+  },
+  "last_half_missing_event": 110,
+  "score_connections": {
+    "home": 22,
+    "away": 19
+  },
+  "pa_gap_count": 38,
+  "missing_pa_numbers_between": 38,
+  "teams": [
+    "ATH",
+    "ATL",
+    "AZ",
+    "BAL",
+    "BOS",
+    "CHC",
+    "CIN",
+    "CLE",
+    "COL",
+    "CWS",
+    "DET",
+    "HOU",
+    "KC",
+    "LAA",
+    "LAD",
+    "MIA",
+    "MIL",
+    "MIN",
+    "NYM",
+    "NYY",
+    "PHI",
+    "PIT",
+    "SD",
+    "SEA",
+    "SF",
+    "STL",
+    "TB",
+    "TEX",
+    "TOR",
+    "WSH"
+  ]
+}

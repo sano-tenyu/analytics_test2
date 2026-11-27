@@ -1,0 +1,61 @@
+{
+  "rows": 184288,
+  "games": 2429,
+  "date_range": [
+    "2026-03-25",
+    "2026-09-27"
+  ],
+  "duplicate_keys": 0,
+  "statuses": {
+    "completed": 183849,
+    "truncated": 329,
+    "terminal_event_missing": 110
+  },
+  "unknown": 0,
+  "events_missing": 110,
+  "multi_pitcher": 47,
+  "multi_batter": 23,
+  "start_missing": {
+    "game_date": 0,
+    "inning": 0,
+    "inning_topbot": 0,
+    "batter_start": 0,
+    "pitcher_start": 0,
+    "stand": 0,
+    "p_throws": 0,
+    "outs_before": 0,
+    "home_score_before": 0,
+    "away_score_before": 0,
+    "bat_score_before": 0,
+    "fld_score_before": 0,
+    "score_diff_before": 0,
+    "we_before": 0,
+    "home_we_before": 0,
+    "runner_state_before": 0
+  },
+  "inning": {
+    "1": 20810,
+    "2": 20397,
+    "3": 20700,
+    "4": 20613,
+    "5": 20866,
+    "6": 20837,
+    "7": 20823,
+    "8": 21103,
+    "9": 15792,
+    "10": 1693,
+    "11": 458,
+    "12": 166,
+    "13": 30
+  },
+  "event_rows": 5990,
+  "sample_rows": 47,
+  "gaps": 38,
+  "score_intervals": 41,
+  "score_home": 22,
+  "score_away": 19,
+  "score_within_pa": 25,
+  "score_between_pa": 16,
+  "target_games": 551,
+  "cached_games": 30
+}

@@ -1,0 +1,104 @@
+# 現在状態Sのデータ辞書
+
+基準は最初の投球または自動判定の直前。runner_stateはCSV読込時に文字列型を指定してください。モデル列はfeature_listのmodel_feature_candidate=1から用途に応じて選択します。
+
+| column_name | feature_category | definition | source | missing_value_meaning | model_feature_candidate |
+|---|---|---|---|---|---|
+| game_pk | 管理 | game_pk | 作業Bの同名列を保持 | 未取得または該当なし | 0 |
+| game_date | 管理 | game_date | 作業Bの同名列を保持 | 未取得または該当なし | 0 |
+| game_type | 管理 | game_type | 作業Bの同名列を保持 | 未取得または該当なし | 0 |
+| home_team | 管理 | home_team | 作業Bの同名列を保持 | 未取得または該当なし | 0 |
+| away_team | 管理 | away_team | 作業Bの同名列を保持 | 未取得または該当なし | 0 |
+| at_bat_number | 管理 | at_bat_number | 作業Bの同名列を保持 | 未取得または該当なし | 0 |
+| game_pa_index | 管理 | game_pa_index | 作業Bの同名列を保持 | 未完了打席 | 0 |
+| team_pa_index | 管理 | team_pa_index | 作業Bの同名列を保持 | 未完了打席 | 0 |
+| fielding_team_pa_index | 管理 | fielding_team_pa_index | 作業Bの同名列を保持 | 未完了打席 | 0 |
+| half_inning_index | 管理 | half_inning_index | 作業Bの同名列を保持 | 未取得または該当なし | 0 |
+| half_inning_pa_index | 管理 | half_inning_pa_index | 作業Bの同名列を保持 | 未完了打席 | 0 |
+| game_pa_observation_index | 管理 | game_pa_observation_index | 作業Bの同名列を保持 | 未取得または該当なし | 0 |
+| pa_completed | 管理 | pa_completed | 作業Bの同名列を保持 | 未取得または該当なし | 0 |
+| pa_status | 管理 | pa_status | 作業Bの同名列を保持 | 未取得または該当なし | 0 |
+| is_completed | 管理 | is_completed | 作業Bの同名列を保持 | 未取得または該当なし | 0 |
+| analysis_eligible | 管理 | analysis_eligible | 作業Bの同名列を保持 | 未取得または該当なし | 0 |
+| batting_team | 管理 | batting_team | 作業Bの同名列を保持 | 未取得または該当なし | 0 |
+| fielding_team | 管理 | fielding_team | 作業Bの同名列を保持 | 未取得または該当なし | 0 |
+| is_home_fielding | 管理 | is_home_fielding | 作業Bの同名列を保持 | 未取得または該当なし | 0 |
+| multi_batter_pa | 管理 | multi_batter_pa | 作業Bの同名列を保持 | 未取得または該当なし | 0 |
+| multi_pitcher_pa | 管理 | multi_pitcher_pa | 作業Bの同名列を保持 | 未取得または該当なし | 0 |
+| terminal_event_missing | 管理 | terminal_event_missing | 作業Bの同名列を保持 | 未取得または該当なし | 0 |
+| official_pbp_checked | 管理 | official_pbp_checked | 作業Bの同名列を保持 | 未取得または該当なし | 0 |
+| needs_manual_review | 管理 | needs_manual_review | 作業Bの同名列を保持 | 未取得または該当なし | 0 |
+| is_truncated | 管理 | is_truncated | 作業Bの同名列を保持 | 未取得または該当なし | 0 |
+| missing_start_state | 管理 | missing_start_state | 作業Bの同名列を保持 | 未取得または該当なし | 0 |
+| eligibility_exclusion_reasons | 管理 | eligibility_exclusion_reasons | 作業Bの同名列を保持 | 除外理由なし | 0 |
+| eligible_pa_outcome_analysis | 管理 | eligible_pa_outcome_analysis | 作業Bの同名列を保持 | 未取得または該当なし | 0 |
+| eligible_batter_behavior_analysis | 管理 | eligible_batter_behavior_analysis | 作業Bの同名列を保持 | 未取得または該当なし | 0 |
+| eligible_pitcher_behavior_analysis | 管理 | eligible_pitcher_behavior_analysis | 作業Bの同名列を保持 | 未取得または該当なし | 0 |
+| eligible_history_sequence | 管理 | eligible_history_sequence | 作業Bの同名列を保持 | 未取得または該当なし | 0 |
+| eligible_score_history_analysis | 管理 | eligible_score_history_analysis | 作業Bの同名列を保持 | 未取得または該当なし | 0 |
+| inning | 主要S | 回 | 作業Bの同名列を保持 | 未取得または該当なし | 1 |
+| inning_topbot | 主要S | 表裏 | 作業Bの同名列を保持 | 未取得または該当なし | 1 |
+| score_diff | 主要S | 攻撃得点−守備得点 | 最初の観測行の開始状態 | 未取得または該当なし | 1 |
+| bat_score_before | 主要S | 攻撃側開始得点 | 作業Bの同名列を保持 | 未取得または該当なし | 1 |
+| fld_score_before | 主要S | 守備側開始得点 | 作業Bの同名列を保持 | 未取得または該当なし | 1 |
+| outs_before | 主要S | 開始アウト数 | 作業Bの同名列を保持 | 未取得または該当なし | 1 |
+| runner_state | 主要S | 一・二・三塁の順で占有を示す3文字 | 最初の観測行の開始状態 | 未取得または該当なし | 1 |
+| home_we_before | 主要S | 保存済みホームWE | 作業Bの同名列を保持 | 未取得または該当なし | 1 |
+| batting_we_before | 主要S | 裏はホームWE、表は1−ホームWE。境界の浮動小数誤差を除く | 最初の観測行の開始状態 | 未取得または該当なし | 1 |
+| batter_start | 主要S | 開始打者ID | 作業Bの同名列を保持 | 未取得または該当なし | 1 |
+| pitcher_start | 主要S | 開始投手ID | 作業Bの同名列を保持 | 未取得または該当なし | 1 |
+| stand | 主要S | 打者の左右 | 作業Bの同名列を保持 | 未取得または該当なし | 1 |
+| p_throws | 主要S | 投手の左右 | 作業Bの同名列を保持 | 未取得または該当なし | 1 |
+| is_home_batting | 主要S | ホーム攻撃なら1 | 作業Bの同名列を保持 | 未取得または該当なし | 1 |
+| home_score_before | 補助S | home_score_before | 作業Bの同名列を保持 | 未取得または該当なし | 1 |
+| away_score_before | 補助S | away_score_before | 作業Bの同名列を保持 | 未取得または該当なし | 1 |
+| on_1b_before | 補助S | on_1b_before | 作業Bの同名列を保持 | 走者なし | 0 |
+| on_2b_before | 補助S | on_2b_before | 作業Bの同名列を保持 | 走者なし | 0 |
+| on_3b_before | 補助S | on_3b_before | 作業Bの同名列を保持 | 走者なし | 0 |
+| balls_before | 補助S | 開始ボール数 | 作業Bの同名列を保持 | 未取得または該当なし | 1 |
+| strikes_before | 補助S | 開始ストライク数 | 作業Bの同名列を保持 | 未取得または該当なし | 1 |
+| n_thruorder_pitcher_before | 補助S | Statcastが記録した投手の対打順巡目 | 作業Bの同名列を保持 | 未取得または該当なし | 1 |
+| we_before | 補助S | 保存済みbat_win_exp（比較用） | 作業Bの同名列を保持 | 未取得または該当なし | 0 |
+| state_reference_type | 管理 | 最初の投球または自動判定直前 | 最初の観測行の開始状態 | 未取得または該当なし | 0 |
+| state_reference_pitch_number | 管理 | 最初の観測行のpitch_number | 最初の観測行の開始状態 | 未取得または該当なし | 0 |
+| state_source | 管理 | raw先頭行と作業B開始列を照合 | 最初の観測行の開始状態 | 未取得または該当なし | 0 |
+| extra_inning_flag | 補助S | 10回以降 | 最初の観測行の開始状態 | 未取得または該当なし | 1 |
+| regulation_inning_flag | 管理 | 1〜9回 | 最初の観測行の開始状態 | 未取得または該当なし | 0 |
+| regular_season_flag | 管理 | game_typeがR | 最初の観測行の開始状態 | 未取得または該当なし | 0 |
+| inning_phase | 補助S | 1〜3回 early、4〜6 middle、7〜9 late、延長 extra | 最初の観測行の開始状態 | 未取得または該当なし | 1 |
+| fielding_score_diff | 補助S | 守備得点−攻撃得点 | 最初の観測行の開始状態 | 未取得または該当なし | 1 |
+| home_score_diff | 補助S | ホーム得点−ビジター得点 | 最初の観測行の開始状態 | 未取得または該当なし | 1 |
+| abs_score_diff | 補助S | 攻撃点差の絶対値 | 最初の観測行の開始状態 | 未取得または該当なし | 1 |
+| large_score_diff_flag | 管理 | 絶対点差6以上 | 最初の観測行の開始状態 | 未取得または該当なし | 0 |
+| score_state | 補助S | 攻撃側点差の符号 | 最初の観測行の開始状態 | 未取得または該当なし | 1 |
+| no_out_flag | 補助S | 開始アウト数が0 | 最初の観測行の開始状態 | 未取得または該当なし | 1 |
+| one_out_flag | 補助S | 開始アウト数が1 | 最初の観測行の開始状態 | 未取得または該当なし | 1 |
+| two_out_flag | 補助S | 開始アウト数が2 | 最初の観測行の開始状態 | 未取得または該当なし | 1 |
+| outs_remaining | 補助S | 3−開始アウト数 | 最初の観測行の開始状態 | 未取得または該当なし | 1 |
+| runner_on_1b | 補助S | 1塁の走者IDあり | 最初の観測行の開始状態 | 未取得または該当なし | 1 |
+| runner_on_2b | 補助S | 2塁の走者IDあり | 最初の観測行の開始状態 | 未取得または該当なし | 1 |
+| runner_on_3b | 補助S | 3塁の走者IDあり | 最初の観測行の開始状態 | 未取得または該当なし | 1 |
+| runners_count | 補助S | 走者人数 | 最初の観測行の開始状態 | 未取得または該当なし | 1 |
+| risp_count | 補助S | 二塁・三塁走者人数 | 最初の観測行の開始状態 | 未取得または該当なし | 1 |
+| risp_flag | 補助S | 二塁または三塁に走者 | 最初の観測行の開始状態 | 未取得または該当なし | 1 |
+| bases_loaded_flag | 補助S | 走者3人 | 最初の観測行の開始状態 | 未取得または該当なし | 1 |
+| bases_empty_flag | 補助S | 走者なし | 最初の観測行の開始状態 | 未取得または該当なし | 1 |
+| runner_on_3b_flag | 補助S | 三塁に走者 | 最初の観測行の開始状態 | 未取得または該当なし | 1 |
+| base_out_state | 補助S | 開始アウト数と3桁走者状態 | 最初の観測行の開始状態 | 未取得または該当なし | 1 |
+| away_we_before | 補助S | 1−ホーム開始WE | 最初の観測行の開始状態 | 未取得または該当なし | 1 |
+| fielding_we_before | 補助S | 1−攻撃側開始WE | 最初の観測行の開始状態 | 未取得または該当なし | 1 |
+| we_near_50_flag | 補助S | 攻撃WEが0.45以上0.55以下 | 最初の観測行の開始状態 | 未取得または該当なし | 1 |
+| we_extreme_flag | 管理 | 攻撃WEが0.05未満または0.95以上 | 最初の観測行の開始状態 | 未取得または該当なし | 0 |
+| same_handed_matchup | 補助S | 打者と投手の左右が一致 | 最初の観測行の開始状態 | 未取得または該当なし | 1 |
+| handedness_matchup | 補助S | 打者側_投手側 | 最初の観測行の開始状態 | 未取得または該当なし | 1 |
+| pitcher_pitch_count_before | 補助S | 開始投手が試合内で既に投げた非自動判定の球数 | rawの試合・投手別の先行観測 | 未取得または該当なし | 1 |
+| pitcher_completed_pa_observed_before | 補助S | 同試合で投手が1行以上担当した先行完了打席数。交代打席は両投手に各1 | raw投手IDと先行PA完了フラグ | 未取得または該当なし | 1 |
+| automatic_first_observation_flag | 管理 | 先頭行が自動判定。観測種別の管理用 | 最初の観測行の開始状態 | 未取得または該当なし | 0 |
+| nonzero_start_count_flag | 補助S | 開始ボールまたはストライクが非ゼロ | 最初の観測行の開始状態 | 未取得または該当なし | 1 |
+| venue_id | 補助S | 当該試合の公式球場 | 保存済み公式full feed gameData.venue | 当該試合の公式情報不足 | 0 |
+| venue_name | 補助S | 当該試合の公式球場 | 保存済み公式full feed gameData.venue | 当該試合の公式情報不足 | 1 |
+| position_player_pitching_flag | 管理 | 当該試合の登録主守備位置が投手なら0、捕手〜外野手・DHなら1。他は保留 | 同試合の公式full feed gameData.players.primaryPosition | 当該試合の公式情報不足 | 0 |
+| missing_required_state_flag | 管理 | 主要14列の欠損またはアウト・左右不正 | 最初の観測行の開始状態 | 未取得または該当なし | 0 |
+| state_quality_flag | 管理 | 必須開始状態の品質 | 最初の観測行の開始状態 | 未取得または該当なし | 0 |
+| state_analysis_eligible | 管理 | 確定除外0、全条件合格1、役割未確認のみなら空欄 | 最初の観測行の開始状態 | 役割判定保留 | 0 |
+| state_exclusion_reasons | 管理 | 該当条件・保留理由を全件併記 | 最初の観測行の開始状態 | 除外理由なし | 0 |

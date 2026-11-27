@@ -1,0 +1,16 @@
+check,game_pk,at_bat_number,anomalies
+game_pa_index,,,0
+team_pa_index,,,0
+half_inning_pa_index,,,0
+fielding_team_pa_index,,,0
+攻守,,,0
+試合進行,,,0
+観測順,,,0
+前後参照・相互接続,,,0
+試合・攻撃チームの誤接続,,,0
+窓の存在・除外PA混入,,,0
+元列・完了部分表,,,0
+イベント対応,,,0
+欠番の前後対応,,,0
+補完41区間,,,0
+元CSVハッシュ,,,0

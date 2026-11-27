@@ -1,0 +1,58 @@
+check,checked,mismatches
+raw_first/inning,184288,0
+raw_first/inning_topbot,184288,0
+raw_first/batter_start,184288,0
+raw_first/pitcher_start,184288,0
+raw_first/stand,184288,0
+raw_first/p_throws,184288,0
+raw_first/outs_before,184288,0
+raw_first/home_score_before,184288,0
+raw_first/away_score_before,184288,0
+raw_first/bat_score_before,184288,0
+raw_first/fld_score_before,184288,0
+raw_first/home_we_before,184288,0
+raw_first/we_before,184288,0
+raw_first/balls_before,184288,0
+raw_first/strikes_before,184288,0
+raw_first/n_thruorder_pitcher_before,184288,0
+raw_first/first_pitch_number,184288,0
+raw_first/on_1b_before,184288,0
+raw_first/on_2b_before,184288,0
+raw_first/on_3b_before,184288,0
+score perspective,184288,0
+known runner state,184288,0
+24 states,1,0
+WE range,184288,0
+score interval home_score,41,0
+score interval post_home_score,41,0
+score interval versus start home,41,0
+score interval away_score,41,0
+score interval post_away_score,41,0
+score interval versus start away,41,0
+preserved B fields,1,0
+dedicated state equals full table,1,0
+export/raw/inning,184288,0
+export/raw/inning_topbot,184288,0
+export/raw/batter_start,184288,0
+export/raw/pitcher_start,184288,0
+export/raw/stand,184288,0
+export/raw/p_throws,184288,0
+export/raw/outs_before,184288,0
+export/raw/home_score_before,184288,0
+export/raw/away_score_before,184288,0
+export/raw/bat_score_before,184288,0
+export/raw/fld_score_before,184288,0
+export/raw/home_we_before,184288,0
+export/raw/we_before,184288,0
+export/raw/balls_before,184288,0
+export/raw/strikes_before,184288,0
+export/raw/n_thruorder_pitcher_before,184288,0
+export/raw/first_pitch_number,184288,0
+export/raw/on_1b_before,184288,0
+export/raw/on_2b_before,184288,0
+export/raw/on_3b_before,184288,0
+previous actual pitches,184288,0
+export scores,184288,0
+export attack WE,184288,0
+export base out,184288,0
+all input hashes,1,0
