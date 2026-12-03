@@ -1,0 +1,44 @@
+{
+  "seed": 20261204,
+  "partition": "train",
+  "validation_outcomes_used": false,
+  "test_outcomes_used": false,
+  "minimum_cell": 2,
+  "minimum_group": 30,
+  "minimum_games": 20,
+  "ci": "game-cluster sandwich linearization, normal 95%, fixed pooled-support target",
+  "primary_adjustment": [
+    "inning",
+    "side",
+    "margin",
+    "outs",
+    "base"
+  ],
+  "additional_adjustment": [
+    "inning",
+    "side",
+    "margin",
+    "outs",
+    "base",
+    "we_bin",
+    "li_bin",
+    "stand",
+    "p_throws",
+    "pitch_count_bin"
+  ],
+  "thresholds": {
+    "4": [
+      13.0,
+      18.0
+    ],
+    "10": [
+      8.0,
+      13.0
+    ]
+  },
+  "software": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3"
+  }
+}

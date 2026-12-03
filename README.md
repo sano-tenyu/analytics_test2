@@ -223,3 +223,26 @@ source .venv-research/bin/activate
 python scripts/run_supplement.py --config config/paths.local.json --stage validate
 python -m unittest discover -s tests
 ```
+
+## 作業F　基礎集計・36仮説の探索
+
+2026-12-04更新、development_2で実施。学習1,705試合・129,289観測PA、共通対象103,808PAでEDAを行いました。検証364試合は独立確認へ保持し、最終評価360試合のYを探索へ使用していません。
+
+```sh
+source .venv-research/bin/activate
+python -m pip install -r requirements-phase-f.txt
+python scripts/run_phase_f.py --config config/paths.local.json --resume
+python -m unittest discover -s tests -v
+```
+
+設定は既存のconfig/paths.local.jsonを使用します。出力先はdata_rootのresearch_pa_2026_build/eda_hypothesis_build_20261204。--resumeは入力ハッシュを照合したPA・相関キャッシュを再利用して再開します。結果CSVは途中ファイルから置換して保存します。
+
+36項目すべてに結果または分析不能理由を記録し、31項目で所定の件数条件を満たす調整・対応比較ができました。正の関連3・負の関連2・結論保留26・比較可能性不足2・データ不足3です。回・表裏・点差・アウト・走者を揃え、試合クラスターの95%区間と主要比較のFDRを計算しました。
+
+本塁打後の初球Swingは+4.40pp、同一打者の先行2PA凡退後Chaseは+1.82pp、同一投手連続奪三振後の次PA三振は+2.12pp。連続出塁とチャンス形成球数では、単純差と状態調整後の方向が異なりました。選手内比較の不足、共通サポートへの対象変更、未観測の交絡が残るため、G/H/Iで追加予測価値を確認します。
+
+[36仮説の結果](docs/phase_f_hypothesis_results.md)、[方法](docs/phase_f_methodology.md)、[履歴候補](docs/phase_f_candidate_factors.md)、[Fの進捗と制約](docs/progress/F_exploratory_analysis.md)、[監査](reports/audit_summaries/F_audit_summary.md)を参照してください。
+
+このMacでは[全体EDA](output/eda_hypothesis_build_20261204/f_eda_report.md)、[全図](output/eda_hypothesis_build_20261204/figures)、[主要比較のフォレスト](output/eda_hypothesis_build_20261204/figures/hypotheses/forest_probability.png)をVS Codeで開けます。大量データと画像の実体はiCloud内です。
+
+判定B。仮説9・17は共通サポート、30は保持件数、31・32は直後WEなどの制約があります。6回終了WE45〜55%の学習対象は217試合です。Fの差は履歴群間の探索的関連で、Mの確定や未知データでの予測改善はG/H/Iへ引き継ぎます。
