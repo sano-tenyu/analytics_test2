@@ -1,0 +1,12 @@
+indicator,before,after
+end_state,41759.0,183828
+RE24,75111.0,183832
+WPA,183650.0,183675
+role_pending_core,148700.0,0
+core_eligible,38.0,148738
+six_unknown,9.0,9
+multiple_exclusion_reasons,,16430
+hypothesis_ready,12.0,12
+hypothesis_partial,24.0,24
+event_confirmed,,280556
+position_player_PA,,779

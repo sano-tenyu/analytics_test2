@@ -1,4 +1,4 @@
-# 初めてのMLB「流れ」分析
+# プロ野球における試合の流れの可視化と分析
 
 対象は現地2026年3月25日（日本時間3月26日）、Yankees対Giants、gamePk **823244**。最終スコアは7–0です。まずはデータ取得と2回表の確認だけを行います。「流れ」の自動判定はまだ行いません。
 
@@ -166,4 +166,60 @@ python "$study/state_build_20261127/build_current_state.py"
 python "$study/history_build_20261127/build_past_history.py"
 python "$study/future_outcome_build_20261127/build_future_outcome.py"
 python "$study/metric_build_20261127/build_metrics.py"
+```
+
+## 作業E-2と研究プロジェクトの再実行
+
+研究目的は、現在状況だけでは説明できない過去展開の持続的な影響を調べることです。基本式は `M(t,h) = E[Y(t,h) | S(t), H(t)] - E[Y(t,h) | S(t)]`。Sは現在状態、Hは過去履歴、Yは未来結果、hは追跡する幅です。WE・RE・LI自体は流れMとは区別します。
+
+[研究概要](docs/research_overview.md)、[定義](docs/research_definition.md)、[36仮説](docs/hypotheses_36.md)、[パイプライン](docs/analysis_pipeline.md)、[方法](docs/methodology.md)、[変数辞書](docs/data_dictionary.md)、[設計判断](docs/decisions.md)、[制約](docs/limitations.md)を参照してください。各工程の記録は [docs/progress](docs/progress) にあります。
+
+E-2は `scripts/supplementation` のコードで公式の終了状態・走塁・交代・当日ポジションを補完し、元のA〜Eを参照した新版S/H/Yを作ります。既存コードの配置は上の工程一覧に対応します。更新日と実測の補完件数、検証結果は [E-2の進捗](docs/progress/E2_supplementation.md) に記載します。
+
+### 環境と保存先
+
+研究コードはPython 3.12とrequirements-research.txtのpandas・numpyを使用します。仮想環境を有効にして、設定例を個人用設定へコピーしてください。
+
+```sh
+python3.12 -m venv .venv-research
+source .venv-research/bin/activate
+python -m pip install -r requirements-research.txt
+cp config/paths.example.json config/paths.local.json
+```
+
+`config/paths.local.json` のdata_rootに、Statcast rawとresearch_pa_2026_buildが置かれたデータフォルダを指定します。標準出力先はその下の `research_pa_2026_build/supplement_build_20261127`。設定にoutputを追加すると変更できます。個人用設定と大量キャッシュはGit対象外です。
+
+### E-2の実行順
+
+```sh
+python scripts/run_supplement.py --config config/paths.local.json --stage fetch
+python scripts/run_supplement.py --config config/paths.local.json --stage players
+python scripts/run_supplement.py --config config/paths.local.json --stage build
+python scripts/run_supplement.py --config config/paths.local.json --stage rebuild
+python scripts/run_supplement.py --config config/paths.local.json --stage validate
+python scripts/run_supplement.py --config config/paths.local.json --stage finalize
+```
+
+全工程を同じ順で実行するには `--stage all`。取得はキャッシュを再利用し、最大4回再試行します。取得後の再実行はbuildから開始できます。検証だけを行うにはvalidateを指定します。E-2自身の既存出力は再計算で更新します。元のA〜Eを出力先に指定すると実行を停止します。
+
+`official_game_data_manifest.csv` に取得元、`dataset_links.csv` に結合対象とキー、`supplement_validation_2026.csv` に全件検算、`supplement_build_audit_report.md` に結果を保存します。再構築したS/H/Yは出力内のrebuilt_dataにあります。Fでは `research_pa_2026_final_candidate.csv` と目的別eligible列に、必要な履歴・未来窓・指標の確認条件を追加します。
+
+### 今後の工程とデータ管理
+
+F基礎集計・EDA・仮説探索、G履歴なしモデル、H履歴ありモデル、Iモデル比較、J持続性・介入・行動分析、K数式化、L妥当性検証・可視化を予定しています。学習1,705・検証364・最終評価360試合の区分を維持します。未来窓の有無を説明変数へ入れず、イベントとPA全体の得点価値の二重集計を避けます。延長・サヨナラ・野手登板の扱いは目的別に明示します。観察研究から因果関係を断定しません。
+
+新たな大規模CSVと公式キャッシュはiCloudへ保存し、Gitにはコード・設定例・研究メモ・小規模サマリーを登録します。以前からGit LFS等で管理されているA〜Eのデータはその履歴を維持しています。
+
+### E-2の確定結果
+
+2026-11-27更新。判定B。全2,429試合・184,288観測PAを保持し、RE24は183,832完了PA、WPAは183,675完了PAで利用できます。野手登板判定の保留は0件、共通の主分析対象は148,738PAです。終了状態21完了PA、RE24の17PA、終了WPAの174PA、6回終了WEの9試合は未確定です。仮説の準備状況はready12・partial24。必要な履歴・未来窓とイベント直後のWE確認は仮説別に追加してください。
+
+[補完の詳細](docs/progress/E2_supplementation.md)、[監査報告](reports/audit_summaries/E2/supplement_build_audit_report.md)、[52項目の検算](reports/audit_summaries/E2/supplement_validation_2026.csv)、[主要8表の再計算一致](reports/audit_summaries/E2/reproducibility_check.json)を保存しました。
+
+このMacでは .venv-research を作成済みです。新しいE-2コードは設定ファイル経由でiCloudを読みます。現在の対象確定にはE-2版のanalysis_eligibility_2026.csvを使用してください。
+
+```sh
+source .venv-research/bin/activate
+python scripts/run_supplement.py --config config/paths.local.json --stage validate
+python -m unittest discover -s tests
 ```

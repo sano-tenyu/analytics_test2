@@ -1,0 +1,9 @@
+# 変数と出力の参照先
+
+PAの共通キーはgame_pkとat_bat_number。公式イベントはgame_pk、公式打席番号、playEvents.indexで識別し、走者移動はさらにrunner_idを区別する。runner_stateは一・二・三塁を表す3文字。
+
+元の列一覧はdata/research_pa_2026_build/data_dictionary.csv。工程別の辞書はstate、history、future_outcome、metricの各フォルダにあるdata_dictionary.mdとfeature_list.csv。E-2はiCloud出力のdata_dictionary.mdとdataset_links.csvが新旧テーブルの結合方法を記録する。
+
+主な変数は開始得点差score_diff、走者runner_state、開始勝率batting_we_before、開始期待得点re_before、開始重要度li_before。PA結果のwpa_batting、re24、終了状態は結果情報として扱う。過去窓のlast_Npaは同じ攻撃チームの先行完了PA。known_count・partial_sumは完全な窓と区別する。
+
+core_analysis_eligibleは共通条件。eligible_*は目的ごとの条件。空欄は未確認・窓不足・非該当を品質列と併用して解釈する。0と欠損を同一視しない。
