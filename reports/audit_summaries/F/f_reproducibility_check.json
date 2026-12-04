@@ -1,0 +1,38 @@
+[
+  {
+    "file": "f_hypothesis_analysis_plan.csv",
+    "identical": true
+  },
+  {
+    "file": "f_hypothesis_unadjusted_results.csv",
+    "identical": true
+  },
+  {
+    "file": "f_hypothesis_adjusted_results.csv",
+    "identical": true
+  },
+  {
+    "file": "f_hypothesis_uncertainty.csv",
+    "identical": true
+  },
+  {
+    "file": "f_hypothesis_balance_diagnostics.csv",
+    "identical": true
+  },
+  {
+    "file": "f_baseline_summary.csv",
+    "identical": true
+  },
+  {
+    "file": "f_outcome_distribution.csv",
+    "identical": true
+  },
+  {
+    "file": "f_horizon_exploration.csv",
+    "identical": true
+  },
+  {
+    "file": "f_model_handoff.csv",
+    "identical": true
+  }
+]
