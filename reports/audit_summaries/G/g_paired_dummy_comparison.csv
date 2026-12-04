@@ -1,0 +1,6 @@
+y_name,selected_model,metric,n,games,selected,dummy,difference_selected_minus_dummy,ci_low,ci_high,interpretation
+Y1,linear_S0,log_loss,22931,364,0.621278615983,0.621260595262,1.80207212336e-05,-0.000254734896889,0.000352315325218,"negative = improvement; fixed models, paired game bootstrap300"
+Y2,hist_S0,log_loss,22505,364,0.482791470693,0.540135003303,-0.0573435326102,-0.0633400416958,-0.0512512006336,"negative = improvement; fixed models, paired game bootstrap300"
+Y3,hist_S0,mae,21892,364,0.677227694044,0.733393377142,-0.056165683098,-0.0620789051733,-0.0501331467328,"negative = improvement; fixed models, paired game bootstrap300"
+Y4,hist_S0,log_loss,22931,364,0.509810397012,0.568211890873,-0.0584014938612,-0.0653556626388,-0.0516524616134,"negative = improvement; fixed models, paired game bootstrap300"
+Y5,hist_S0,log_loss,21890,364,0.585660509671,0.588494871026,-0.00283436135434,-0.00544229553603,-0.000434110503004,"negative = improvement; fixed models, paired game bootstrap300"
