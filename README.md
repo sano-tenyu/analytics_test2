@@ -270,3 +270,25 @@ S0は回・表裏・点差・アウト・走者。S1はWE/RE/LI、S2は左右・
 [結果](docs/phase_g_results.md)、[方法](docs/phase_g_methodology.md)、[H比較仕様](docs/phase_g_handoff.md)、[進捗・制約](docs/progress/G_baseline_model.md)、[監査](reports/audit_summaries/G_audit_summary.md)。このMacでは[全出力](output/baseline_model_build_20261204)、[主要Yの校正図](output/baseline_model_build_20261204/figures/Y2_calibration.png)をVS Codeで参照できます。
 
 判定B。Hではg_analysis_eligibilityの共通対象ID、g_cv_folds、g_comparison_contract、保存予測を再利用し、同じS/Y/起点/対象/評価で履歴を追加します。Mや履歴の追加予測価値はGでは算出していません。
+
+## 作業H　現在状態と過去履歴の予測比較
+
+2026-12-04、development_4。Gの共通対象と前方3foldを使い、SのみとS＋Hを同じ学習打席・検証打席で比較。主Yは未来3完了PAの得点有無と現在半回の残り得点有無。S0は回、表裏、点差、アウト、走者。H1〜H7は直近打席、前回攻守、得点経路・期待値、介入、統合、拡張、F候補。
+
+研究用仮想環境とGの依存関係を再利用します。
+
+```sh
+source .venv-research/bin/activate
+python -m pip install -r requirements-phase-g.txt
+python scripts/run_phase_h.py --config config/paths.local.json --resume
+python scripts/verify_phase_h.py --config config/paths.local.json
+python -m unittest discover -s tests -v
+```
+
+新規計算では空の作業H専用フォルダを使います。--stage cvで検証Yを使わず凍結まで進められます。出力はiCloudのresearch_pa_2026_build/history_model_build_20261204です。モデル・全PA予測・キャッシュはiCloudに保存しています。
+
+主要YはY2はH4 / Y4はH4を採用した。未来3PA得点は、同じ学習・検証行に揃えたSとS＋HでLog Loss 0.484713→0.484909（差+0.000196）。半回残り得点は0.509761→0.510047（差+0.000286）。主要2Yの対応95%区間はいずれも0を含み、履歴追加による安定した改善は確認できなかった。
+
+全件監査759項目・独立検算126項目が成功。テスト34件（H12件＋既存22件）が成功。 最終評価360試合のYは使用していません。
+
+判定B。作業Iでは凍結したS＋H、同じ対象で再学習したS、比較用の対応予測CSVを使用します。詳細は[結果](docs/phase_h_results.md)、[方法](docs/phase_h_methodology.md)、[Iへの仕様](docs/phase_h_handoff.md)、[検証と制約](docs/progress/H_history_model.md)を参照。このMacでは[全出力](output/history_model_build_20261204)へ移動できます。
