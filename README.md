@@ -246,3 +246,27 @@ python -m unittest discover -s tests -v
 このMacでは[全体EDA](output/eda_hypothesis_build_20261204/f_eda_report.md)、[全図](output/eda_hypothesis_build_20261204/figures)、[主要比較のフォレスト](output/eda_hypothesis_build_20261204/figures/hypotheses/forest_probability.png)をVS Codeで開けます。大量データと画像の実体はiCloud内です。
 
 判定B。仮説9・17は共通サポート、30は保持件数、31・32は直後WEなどの制約があります。6回終了WE45〜55%の学習対象は217試合です。Fの差は履歴群間の探索的関連で、Mの確定や未知データでの予測改善はG/H/Iへ引き継ぎます。
+
+## 作業G　現在状態Sのみの基準モデル
+
+2026-12-04更新、development_3。学習1705試合・core103808PAで、Sだけから5種類の未来結果を予測。主Yは未来3完了PA得点有無（半回をまたぐ同チーム窓）と現在半回の残り得点有無。未来窓不足は欠損のまま。過去履歴Hと現在PAのWPA/RE24は入力しません。
+
+```sh
+source .venv-research/bin/activate
+python -m pip install -r requirements-phase-g.txt
+python scripts/run_phase_g.py --config config/paths.local.json --resume
+python scripts/verify_phase_g.py --config config/paths.local.json
+python -m unittest discover -s tests -v
+```
+
+初回の新規フォルダ実行は--resumeなしでも可。--stage cvで学習内選択まで。完了済みフォルダの非resume上書きは拒否します。configのdata_root以下のresearch_pa_2026_build/baseline_model_build_20261204へ保存します。モデルはそのmodels、OOF/検証予測も同じフォルダです。
+
+S0は回・表裏・点差・アウト・走者。S1はWE/RE/LI、S2は左右・先行球数・球場・現在得点、S3は選手IDも追加。Dummy、ロジスティック/Poisson、HistGradientBoostingを比較しました。前方3foldの学習内CVで選択し、RE/LIは各学習集合内で再推定。前処理もfold内だけで学習します。
+
+選択モデルは全YでS0、出塁はロジスティック、他は非線形。独立検証364試合で、未来3PA得点のLogLossはDummy0.5401→0.4828、半回残り得点は0.5682→0.5098。未来5PA得点のMAEは0.7334→0.6772。現在PA出塁は改善せず、次回攻撃得点の改善は小さい結果でした。主要YのECEは0.0054/0.0062ですが状態別の偏りは残ります。検証結果に合わせた再選択はしていません。
+
+411項目の検証・218項目の独立検算・22テストが成功。65モデルを再読み込みして全検証予測を再現し、主要8表の再実行一致を確認。最終評価360試合のYは使用していません。
+
+[結果](docs/phase_g_results.md)、[方法](docs/phase_g_methodology.md)、[H比較仕様](docs/phase_g_handoff.md)、[進捗・制約](docs/progress/G_baseline_model.md)、[監査](reports/audit_summaries/G_audit_summary.md)。このMacでは[全出力](output/baseline_model_build_20261204)、[主要Yの校正図](output/baseline_model_build_20261204/figures/Y2_calibration.png)をVS Codeで参照できます。
+
+判定B。Hではg_analysis_eligibilityの共通対象ID、g_cv_folds、g_comparison_contract、保存予測を再利用し、同じS/Y/起点/対象/評価で履歴を追加します。Mや履歴の追加予測価値はGでは算出していません。

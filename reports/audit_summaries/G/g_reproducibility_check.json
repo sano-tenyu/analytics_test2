@@ -1,0 +1,34 @@
+[
+  {
+    "file": "g_cv_results.csv",
+    "identical": true
+  },
+  {
+    "file": "g_validation_results.csv",
+    "identical": true
+  },
+  {
+    "file": "g_summary.csv",
+    "identical": true
+  },
+  {
+    "file": "g_calibration_results.csv",
+    "identical": true
+  },
+  {
+    "file": "g_subgroup_results.csv",
+    "identical": true
+  },
+  {
+    "file": "g_feature_importance.csv",
+    "identical": true
+  },
+  {
+    "file": "g_comparison_contract.csv",
+    "identical": true
+  },
+  {
+    "file": "g_analysis_eligibility.csv",
+    "identical": true
+  }
+]
