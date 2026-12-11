@@ -321,3 +321,23 @@ MLB_SAFE_INPUTS_ROOT=/path/to/new_inputs .venv-research/bin/python scripts/verif
 G/Hの通常読み込みも`MLB_SAFE_INPUTS_ROOT`を必須化した。元の全試合CSVをそのまま解析する経路へのフォールバックはない。分離段階とハッシュ検証は元CSVのバイト列を読むが、最終評価Yを値として解析・分析利用しない。test用の入力ファイル・実行スイッチは作成していない。
 
 比較用Hの選択と有用性判定を区別する。H4感度分析B/C/Dを性能を理由に主仕様へ採用しない。旧結果は書き換えず、H2の対象・予測・モデル・評価をセットでIへ渡す。
+
+
+## 作業I：既存モデルの正式比較
+
+H2正式版r2の凍結モデルを比較し、予測期待値差と損失差を分けて検証した。主2対象の安定した改善は確認できなかった。S2/S3＋H4の追加4モデルは補助比較で、主選択は変更しない。
+
+- [詳細結果](docs/phase_i_results.md)・[引継ぎ](docs/phase_i_handoff.md)
+- 出力：`output/phase_i_existing_model_comparison_20261211`（iCloud実体）
+- 暫定M：同一PAのS＋H予測−S予測。分類は確率差、Y3は期待得点数差。正式指標・因果効果ではない。
+- 既存指標比較は開始前既知と終了後の記述値を区別。最終360試合Yを使用しない。
+
+```bash
+# 未使用の出力名を指定する。既存出力は上書きしない。
+.venv-research/bin/python scripts/run_phase_i.py --config config/paths.local.json --h2 output/history_model_repair_20261211_r2 --safe-inputs '/Users/tenyu/Library/Mobile Documents/com~apple~CloudDocs/dataのコピー/research_pa_2026_build/history_model_repair_20261211/input_partitions' --output /path/to/phase_i_existing_model_comparison_NEW
+.venv-research/bin/python -m unittest discover -s tests -v
+```
+
+同じ検証364試合は再利用済み。暫定Mの値だけで流れの存在や持続を断定しない。全変更はdevelopment_6に未コミットで残す。J以降は未開始。
+
+独立検算は scripts/verify_phase_i.py、最終化は scripts/finalize_phase_i.py を使い、いずれも --config と --output を指定する。テストログは出力先 i_tests.log へ保存する。CSVは17桁保存、数値読込はround_trip。
