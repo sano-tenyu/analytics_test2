@@ -39,8 +39,10 @@ def last_event_age(done, flag, groupers):
 
 
 class HistorySource(Source):
-    def __init__(self, root):
+    def __init__(self, root, legacy_pbp=False):
         super().__init__(root)
+        self.legacy_pbp = legacy_pbp
+        self.pbp_coverage = []
         self.g = self.base / "baseline_model_build_20261204"
         self.f = self.base / "eda_hypothesis_build_20261204"
         self.audits = []
@@ -66,7 +68,7 @@ class HistorySource(Source):
         def read(path, cols, outcome=False):
             return self.read(path, cols, partition, outcome)
         s = read(self.rebuilt / "state_build_20261127/current_state_S_2026.csv", KEY + ["batting_team","fielding_team"])
-        seq = read(self.base / "sequence_build_20261127/research_pa_2026_sequence.csv", KEY + ["events","pitcher_end","pa_number_gap_before"])
+        seq = read(self.base / "sequence_build_20261127/research_pa_2026_sequence.csv", KEY + ["events","pitcher_end","batter_end","pa_number_gap_before"])
         y = read(self.ydir / "future_outcome_Y_2026.csv", KEY + ["Y_current_pa_hit","Y_current_pa_strikeout","Y_current_pa_out","Y_current_pa_runs_attached","target_h1_at_bat_number","target_h3_at_bat_number","target_h5_at_bat_number"], True)
         behavior = read(self.ydir / "pitch_behavior_outcome_2026.csv", KEY + ["Y_actual_pitches","Y_avg_velocity","Y_zone_pct","Y_first_pitch_swing","Y_chase_pct","Y_out_zone","Y_chases"], True)
         ends = read(self.e2 / "pa_end_state_supplemented_2026.csv", KEY + ["base_out_state_after","pa_end_state_confirmed"], True)
@@ -82,14 +84,31 @@ class HistorySource(Source):
         p["re_allowed"] = p.re24.notna() & (p.re_terminal | p.re_end_key.notna())
         self.check(partition + "_E2_RE24_endpoints_mappable", p.re_allowed.eq(p.re24.notna()).all())
         event = read(self.e2 / "runner_advance_supplemented_2026.csv", KEY + ["event_id","advance_method","official_event_type","confirmed_flag"], True)
-        feeds = read(self.e2 / "official_game_data_manifest.csv", ["game_pk","kind","status"])
-        feed_games = set(feeds.loc[feeds.kind.eq("feed") & feeds.status.isin(["cached","downloaded"]),"game_pk"])
-        p["feed_known"] = p.game_pk.isin(feed_games)
-        for name, pattern in [("cs", "caught_stealing"), ("wp", "wild_pitch")]:
-            hit = event.official_event_type.str.contains(pattern, na=False) | event.advance_method.str.contains(pattern, na=False)
-            matches = event[hit].groupby(KEY).confirmed_flag.agg(["any","all"])
-            mapped = matches.reindex(pd.MultiIndex.from_frame(p[KEY])).set_axis(p.index)
-            p["event_" + name] = mapped["any"].eq(True).astype(float).where(p.feed_known & ~mapped["all"].eq(False))
+        feeds = read(self.e2 / "official_game_data_manifest.csv", ["game_pk","kind","status","pbp_path","sha256","pbp_sha256"])
+        # Manifest PBP paths can be relative to E2, independently of acquisition kind.
+        from pathlib import Path
+        feeds["pbp_path"] = feeds.pbp_path.map(lambda value: str(Path(value) if Path(value).is_absolute() else self.e2/str(value)))
+        if self.legacy_pbp:
+            feed_games = set(feeds.loc[feeds.kind.eq("feed") & feeds.status.isin(["cached","downloaded"]),"game_pk"])
+            p["feed_known"] = p.game_pk.isin(feed_games)
+            for name, pattern in [("cs", "caught_stealing"), ("wp", "wild_pitch")]:
+                hit = event.official_event_type.str.contains(pattern, na=False) | event.advance_method.str.contains(pattern, na=False)
+                matches = event[hit].groupby(KEY).confirmed_flag.agg(["any","all"])
+                mapped = matches.reindex(pd.MultiIndex.from_frame(p[KEY])).set_axis(p.index)
+                p["event_" + name] = mapped["any"].eq(True).astype(float).where(p.feed_known & ~mapped["all"].eq(False))
+        else:
+            from .official import interval_events
+            matching = read(self.e2 / "official_pa_matching.csv", KEY + ["confirmed"])
+            states = read(self.e2 / "event_state_supplemented_2026.csv", KEY + ["event_id","event_order","confirmed_flag"])
+            legacy_known = p.game_pk.isin(set(feeds.loc[feeds.kind.eq("feed") & feeds.status.isin(["cached","downloaded"]), "game_pk"]))
+            for short, pattern in [("cs", "caught_stealing"), ("wp", "wild_pitch")]:
+                hit = event.official_event_type.str.contains(pattern, na=False) | event.advance_method.str.contains(pattern, na=False)
+                m = event[hit].groupby(KEY).confirmed_flag.agg(["any", "all"]).reindex(pd.MultiIndex.from_frame(p[KEY])).set_axis(p.index)
+                prior = m["any"].eq(True).astype(float).where(legacy_known & ~m["all"].eq(False))
+                p["old_h_" + short + "_prior_interval"] = prior.groupby([p.game_pk, p.batting_team], sort=False).shift()
+            p, coverage = interval_events(p, feeds, matching, event, states)
+            coverage["partition"] = partition
+            self.pbp_coverage.append(coverage)
         half_cols = list(set(v[1] for v in HALF_COLUMNS.values()))
         half = read(self.hdir / "half_inning_summary_2026.csv", ["game_pk","half_inning_index","half_inning_completed",*half_cols])
         half = half[half.half_inning_completed.eq(1)].set_index(["game_pk","half_inning_index"])
@@ -190,6 +209,8 @@ def calculate(p):
     # Full prior PA intervals only, with unknown coverage separate from no event.
     for c in ("cs","wp"):
         h[f"h_{c}_prior_interval"] = p[f"event_{c}"].groupby(by_team,sort=False).shift()
+        if f"event_{c}_reason" in p:
+            h[f"h_{c}_reason"] = p[f"event_{c}_reason"].groupby(by_team,sort=False).shift().fillna("no_prior_interval")
     change = (~same_pitcher & current_pid.notna() & end_pid.groupby(defense,sort=False).shift().notna()).astype(float)
     h["h_pitch_change_prior"] = change.groupby(defense,sort=False).shift()
     midhalf = p.half_inning_index.eq(p.half_inning_index.groupby(defense).shift())

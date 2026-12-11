@@ -12,6 +12,7 @@ from baseline_models.evaluation import calibration
 from baseline_models.reporting import md_table
 from .design import FAMILIES, FAMILY_ID, F_FIVE, F_TARGET, HSETS, TIMING, VERSION, Y_SPECS
 from .modeling import evaluate, paired_summary, row_losses
+from .missingness import reasons
 
 
 def load_shard(out,y,mid,fold):
@@ -56,7 +57,7 @@ def feature_tables(source,out,train,validation):
             detail = TIMING[f]
         upstream = ("E2 RE24 endpoints + G fold-fit RE tables" if c.startswith("h_re24_") else
                     "E2 confirmed WPA" if c.startswith("h_wpa_") else
-                    "E2 confirmed runner events" if c.startswith(("h_cs","h_wp")) else
+                    "E2 confirmed runner events" if c in ("h_cs_prior_interval", "h_wp_prior_interval") else
                     "E2 rebuilt half-inning summary (completed)" if f=="halves" else
                     "E2 state and D2 PA sequence/outcomes, shifted before anchor")
         q = prior_f.loc[legacy[c]] if legacy.get(c) in prior_f.index else {}
@@ -80,22 +81,7 @@ def feature_tables(source,out,train,validation):
                 missing.append(dict(partition=split,y_name=y,feature_set_id=h,n=len(q),complete_rows=complete.sum(),n_imputed=(~complete).sum(),unit="feature_set"))
             for c in all_h:
                 m = q[c].isna()
-                if c.startswith("prev_offensive") or c=="h_age_off_3up":
-                    reason = np.where(q.half_inning_index.le(2),"no_previous_offense","prior_state_or_event_unavailable")
-                elif c.startswith("prev_defensive") or c=="h_escaped_risp":
-                    reason = np.where(q.half_inning_index.le(1),"no_previous_defense","prior_state_unverified")
-                elif c.startswith(("h_cs","h_wp")):
-                    reason = np.where(~q.feed_known,"official_feed_unavailable","no_prior_interval_or_event_unconfirmed")
-                elif c.startswith("h_pitcher"):
-                    reason = np.where(q.ptr_pitcher_1.isna(),"no_prior_same_pitcher","window_or_pitch_metric_missing")
-                elif c.startswith(("h_wpa","h_re24")):
-                    reason = np.where(q.ptr_team_5.isna(),"insufficient_window","unconfirmed_metric_in_window")
-                elif c.startswith("h_age"):
-                    reason = np.repeat("no_observed_event",len(q))
-                elif c=="h_first_risp_formation_pitches":
-                    reason = np.repeat("not_first_RISP_or_pitch_count_unknown",len(q))
-                else:
-                    reason = np.where(q.ptr_team_1.isna(),"no_prior_completed_PA","unobserved_value_or_not_applicable")
+                reason = reasons(q, c).to_numpy()
                 for value,n in pd.Series(reason[m.to_numpy()]).value_counts().items():
                     missing.append(dict(partition=split,y_name=y,feature_name=c,missing_reason=value,n=len(q),missing_rows=n,unit="feature"))
     write_csv(pd.DataFrame(missing),out,"h_history_missingness")

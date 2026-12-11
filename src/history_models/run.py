@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import platform
+import shutil
 
 import joblib
 import numpy as np
@@ -80,9 +81,9 @@ def select(cv, pairs, frozen):
     return result
 
 
-def run(root,out,resume=False,cv_only=False):
+def run(root,out,resume=False,cv_only=False,repair_from=None):
     out = Path(out)
-    if not out.name.startswith("history_model_build_"):
+    if not (out.name.startswith("history_model_build_") or (repair_from and out.name.startswith("history_model_repair_"))):
         raise ValueError("Choose a dedicated history_model_build_ output directory")
     if out.exists() and not resume and any(out.iterdir()):
         raise ValueError("Use a new output or --resume")
@@ -90,11 +91,17 @@ def run(root,out,resume=False,cv_only=False):
     cache = out/"cache"; cache.mkdir(exist_ok=True)
     models = out/"models"; models.mkdir(exist_ok=True)
     source = HistorySource(root)
+    source.repair_from = Path(repair_from) if repair_from else None
+    source.repair_actions = []
     gfolds,g_frozen = verify_g(source)
     write_csv(gfolds,out,"h_cv_folds")
     train = source.inputs("train")
     train["g_fold"] = train.game_pk.map(gfolds.set_index("game_pk").g_fold)
     etrain = population(source,train,"train")
+    if repair_from:
+        from .repair import feature_comparison, save_plan
+        feature_comparison(train, "train", out)
+        save_plan(out, repair_from)
     code = {p.name:digest(p) for p in Path(__file__).parent.glob("*.py") if p.name!="reporting.py"}
     signature = dict(analysis_code=code,inputs={**source.hashes,**source.g_hashes},rule=RULE,software=[platform.python_version(),sklearn.__version__,pd.__version__,np.__version__,joblib.__version__],seed=SEED)
     marker = out/"h_run_spec.json"
@@ -134,6 +141,9 @@ def run(root,out,resume=False,cv_only=False):
         validation[c] = validation[c] + len(train)
     validation["g_fold"] = -2
     evalg = population(source,validation,"validation")
+    if repair_from:
+        feature_comparison(validation, "validation", out)
+        pd.concat(source.pbp_coverage, ignore_index=True).to_csv(out/"h2_pbp_availability.csv", index=False)
     source.check("G_validation_common_counts",int(validation.common_Y2.sum())==18868 and int(validation.common_Y4.sum())==19294)
     with threadpool_limits(limits=4):
         tx,vx,mapper,details = prepare_fold(train,validation)
@@ -146,6 +156,9 @@ def run(root,out,resume=False,cv_only=False):
     write_csv(pairs,out,"h_g_vs_h_validation_comparison")
     from .reporting import finalize
     finalize(source,out,tx,vx,etrain,evalg,cv,cv_pairs,results,pairs,selected)
+    if repair_from:
+        from .repair import finish
+        finish(source, out, tx, vx, selected)
 
 
 def evaluate_fold(train,target,fold,out,cache,source,resume,mapper=None):
@@ -162,7 +175,22 @@ def evaluate_fold(train,target,fold,out,cache,source,resume,mapper=None):
             mid = spec["model_id"]
             key = f"{y}_{mid}_{fold}"
             file = cache/(key+".pkl"); mf = out/"models"/(f"{y}_{mid}.joblib")
-            if resume and file.exists() and (fold!=-2 or mf.exists()):
+            previous = getattr(source, "repair_from", None)
+            affected = bool(set(features(spec)) & {"h_cs_prior_interval", "h_wp_prior_interval"})
+            # Reuse only when feature values, keys, targets and fitting conditions
+            # are invariant under this repair. Pointer/target audits run above.
+            if previous and not affected and not file.exists():
+                old_cache = previous/"cache"/file.name
+                if not old_cache.is_file():
+                    raise ValueError("Missing unaffected cache; do not silently refit")
+                shutil.copyfile(old_cache, file)
+                if fold == -2:
+                    shutil.copyfile(previous/"models"/mf.name, mf)
+            if previous:
+                source.repair_actions.append(dict(y_name=y, **spec, fold=fold,
+                    action="refit" if affected else "reuse", reason="repaired runner interval inputs" if affected else "identical features/cohort/Y/settings",
+                    feature_columns=";".join(features(spec))))
+            if (resume or (previous and not affected)) and file.exists() and (fold!=-2 or mf.exists()):
                 p,r = joblib.load(file)
             else:
                 fitted,p,r = train_and_predict(tr,va,y,spec,fold,split)
