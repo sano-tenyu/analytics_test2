@@ -103,7 +103,13 @@ class PhaseGTests(unittest.TestCase):
             pd.DataFrame(dict(game_pk=[1, 2, 3], dataset_split=['train', 'validation', 'test'])).to_csv(folder / 'game_split_2026.csv', index=False)
             file = Path(d) / 'outcomes.csv'
             pd.DataFrame(dict(game_pk=[1, 2, 3], Y=[1, 888, 999])).to_csv(file, index=False)
-            source = Source(d)
+            from baseline_models.safe_input import prepare
+            import os
+            from unittest.mock import patch
+            safe = Path(d) / 'safe'
+            prepare([file], folder/'game_split_2026.csv', safe)
+            with patch.dict(os.environ, {'MLB_SAFE_INPUTS_ROOT': str(safe)}):
+                source = Source(d)
             self.assertEqual(source.read(file, ['Y'], 'train', True).Y.tolist(), [1])
             with self.assertRaises(ValueError):
                 source.read(file, ['Y'], 'test', True)

@@ -292,3 +292,32 @@ python -m unittest discover -s tests -v
 全件監査759項目・独立検算126項目が成功。テスト34件（H12件＋既存22件）が成功。 最終評価360試合のYは使用していません。
 
 判定B。作業Iでは凍結したS＋H、同じ対象で再学習したS、比較用の対応予測CSVを使用します。詳細は[結果](docs/phase_h_results.md)、[方法](docs/phase_h_methodology.md)、[Iへの仕様](docs/phase_h_handoff.md)、[検証と制約](docs/progress/H_history_model.md)を参照。このMacでは[全出力](output/history_model_build_20261204)へ移動できます。
+
+
+## 作業H2：実装修正・影響確認・再評価
+
+最終評価Yの値解析を遮断する専用入力、既存PBPのkind非依存検証、欠損理由修正、H4感度分析を追加した。development_5の未コミット変更。旧F/G/H出力は保持。
+
+- [H2結果・14項目の報告](docs/phase_h2_results.md)
+- [Iへの引継ぎ](docs/phase_h2_handoff.md)
+- 正式出力：`output/history_model_repair_20261211_r2`（iCloud実体）
+- 入力封印：`/Users/tenyu/Library/Mobile Documents/com~apple~CloudDocs/dataのコピー/research_pa_2026_build/history_model_repair_20261211/input_partitions`
+- 42/127モデル再学習、85再利用、感度分析12モデル追加。62テストと各監査成功。
+- 主要Y2/Y4で安定改善は確認されなかった。H2は修正工程としてA、I未開始。
+
+### 実行方法
+
+`.venv-research`と既存requirements-phase-g.txtを使用する。既存出力を上書きしないため、新しい一意な出力名を指定する。
+
+```bash
+# 以下の出力名は実行ごとに未使用の名前へ変更する
+.venv-research/bin/python scripts/prepare_h2_inputs.py --config config/paths.local.json --output /path/to/new_inputs
+.venv-research/bin/python scripts/run_phase_h2.py --config config/paths.local.json --safe-inputs /path/to/new_inputs --previous output/history_model_build_20261204 --output /path/to/history_model_repair_NEW
+MLB_SAFE_INPUTS_ROOT=/path/to/new_inputs .venv-research/bin/python scripts/verify_phase_h.py --config config/paths.local.json --output /path/to/history_model_repair_NEW
+.venv-research/bin/python scripts/verify_phase_h2.py --config config/paths.local.json --safe-inputs /path/to/new_inputs --output /path/to/history_model_repair_NEW
+.venv-research/bin/python -m unittest discover -s tests -v
+```
+
+G/Hの通常読み込みも`MLB_SAFE_INPUTS_ROOT`を必須化した。元の全試合CSVをそのまま解析する経路へのフォールバックはない。分離段階とハッシュ検証は元CSVのバイト列を読むが、最終評価Yを値として解析・分析利用しない。test用の入力ファイル・実行スイッチは作成していない。
+
+比較用Hの選択と有用性判定を区別する。H4感度分析B/C/Dを性能を理由に主仕様へ採用しない。旧結果は書き換えず、H2の対象・予測・モデル・評価をセットでIへ渡す。

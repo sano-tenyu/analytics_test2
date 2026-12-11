@@ -4,6 +4,7 @@ import hashlib
 import pandas as pd
 import numpy as np
 from .design import KEY, OUTCOMES, SETS, CATEGORICAL
+from .safe_input import SafeInputs
 
 
 def digest(path):
@@ -29,13 +30,15 @@ class Source:
         self.manifest = []
         self.hashes = {str(self.split_path): digest(self.split_path)}
         self.outcome_games = set()
+        self.safe_inputs = SafeInputs(self.split_path)
 
     def read(self, path, columns, partition, outcome=False):
         if partition not in ['train', 'validation']:
             raise ValueError('Test rows/outcomes are forbidden in phase G')
         path = Path(path)
         cols = list(dict.fromkeys(['game_pk'] + columns))
-        header = pd.read_csv(path, nrows=0).columns
+        safe_path, sealed = self.safe_inputs.resolve(path, partition)
+        header = pd.read_csv(safe_path, nrows=0).columns
         absent = set(cols) - set(header)
         if absent:
             raise ValueError(f'{path.name}: missing required columns {absent}')
@@ -43,14 +46,17 @@ class Source:
         chunks = []
         total = 0
         types = {c: str for c in cols if c in ['runner_state', 'base_out_state']}
-        for chunk in pd.read_csv(path, usecols=cols, chunksize=10000, dtype=types, low_memory=False):
+        for chunk in pd.read_csv(safe_path, usecols=cols, chunksize=10000, dtype=types, low_memory=False):
             total += len(chunk)
-            chunks.append(chunk.loc[chunk.game_pk.isin(games)].copy())
+            if not chunk.game_pk.isin(games).all():
+                raise ValueError("Unauthorized game in sealed partition")
+            chunks.append(chunk.copy())
         frame = pd.concat(chunks, ignore_index=True)
         if outcome:
             self.outcome_games.update(frame.game_pk)
-        self.hashes[str(path)] = digest(path)
-        self.manifest.append(dict(source=str(path.relative_to(self.root)), partition=partition, rows_source_quality_only=total, rows_used=len(frame), games=frame.game_pk.nunique(), columns=';'.join(cols), dtypes=';'.join(f'{c}:{t}' for c, t in frame.dtypes.items()), outcome=outcome))
+        self.hashes[str(path)] = sealed["source_sha256"]
+        self.hashes[str(safe_path)] = sealed["files"][partition]["sha256"]
+        self.manifest.append(dict(source=str(path.relative_to(self.root)), partition=partition, rows_source_quality_only=sum(sealed["counts"].values()), rows_used=len(frame), games=frame.game_pk.nunique(), columns=';'.join(cols), dtypes=';'.join(f'{c}:{t}' for c, t in frame.dtypes.items()), outcome=outcome))
         return frame
 
     def load(self, partition):
