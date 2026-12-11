@@ -17,3 +17,6 @@ data/research_pa_2026_build/eda_hypothesis_build_*/
 
 # Phase G models and per-PA predictions stay in iCloud
 data/research_pa_2026_build/baseline_model_build_*/
+
+# Phase H large outputs
+data/research_pa_2026_build/history_model_build_*/

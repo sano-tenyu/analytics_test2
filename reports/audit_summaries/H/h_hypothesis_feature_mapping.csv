@@ -1,0 +1,37 @@
+hypothesis_id,F_description,F_readiness,H_columns,auxiliary_Y,interpretation
+1,前回攻撃の三者凡退,estimated,prev_offensive_inning_3up3down,,related predictor only; original causal/event comparison differs
+2,前回守備の三者凡退,estimated,prev_defensive_inning_3up3down,,related predictor only; original causal/event comparison differs
+3,前回守備の奪三振,estimated,prev_defensive_inning_strikeouts,,related predictor only; original causal/event comparison differs
+4,前回守備の球数,estimated,prev_defensive_inning_pitches,,related predictor only; original causal/event comparison differs
+5,得点直後の守備,estimated,prev_offensive_inning_runs,,related predictor only; original causal/event comparison differs
+6,初得点・勝ち越し・逆転直後の守備,estimated,h_prior_scored_first,,related predictor only; original causal/event comparison differs
+7,得点圏残塁後の守備,estimated,prev_offensive_inning_risp_lob,,related predictor only; original causal/event comparison differs
+8,ピンチ脱出後の攻撃,estimated,h_escaped_risp,,related predictor only; original causal/event comparison differs
+9,暴投と打撃による進塁,insufficient_overlap,h_wp_prior_interval,,related predictor only; original causal/event comparison differs
+10,チャンスまでの球数,estimated,h_first_risp_formation_pitches,Y4,separate original-Y predictive check (observed PA cohort)
+11,安打と失策出塁,estimated,h_error_1;h_hit_1,,related predictor only; original causal/event comparison differs
+12,6回終了WE50%,estimated,,,original design requires a different anchor or unsupported history
+13,同点の両チーム,estimated,h_prior_ties,,related predictor only; original causal/event comparison differs
+14,先制と逆転,estimated,h_prior_reverse;h_prior_scored_first,,related predictor only; original causal/event comparison differs
+15,3点差から1点差,estimated,h_prior_max_deficit,,related predictor only; original causal/event comparison differs
+16,分散得点と集中得点,estimated,,,original design requires a different anchor or unsupported history
+17,本塁打・連打による同点,insufficient_overlap,h_prior_ties;h_hr_1,,related predictor only; original causal/event comparison differs
+18,先制後の反撃,estimated,,,original design requires a different anchor or unsupported history
+19,WE上昇・下降,estimated,h_we_change_3,,related predictor only; original causal/event comparison differs
+20,連続出塁,estimated,h_reach_streak,Y1,separate original-Y predictive check (observed PA cohort)
+21,連続奪三振,estimated,h_pitcher_k_streak,F21_K,separate original-Y predictive check (observed PA cohort)
+22,連続四球・被安打,estimated,h_pitcher_walks_3;h_pitcher_hits_3,,related predictor only; original causal/event comparison differs
+23,本塁打直後,estimated,h_hr_1,,related predictor only; original causal/event comparison differs
+24,失策後の投手,estimated,h_pitcher_last_error,,related predictor only; original causal/event comparison differs
+25,盗塁死後の攻撃,estimated,h_cs_prior_interval,,related predictor only; original causal/event comparison differs
+26,本塁打後Swing%,estimated,h_hr_1,F26_Swing,separate original-Y predictive check (observed PA cohort)
+27,連続凡退後Chase%,estimated,h_batter_two_outs,F27_Chase,separate original-Y predictive check (observed PA cohort)
+28,追い上げ中Swing%,estimated,h_prior_max_deficit;h_prior_score_step,,related predictor only; original causal/event comparison differs
+29,失策後の投手制球,estimated,h_pitcher_last_error;h_pitcher_zone_delta,,related predictor only; original causal/event comparison differs
+30,連続被安打後の交代と続投,insufficient_data,h_pitch_change_prior;h_pitcher_hits_3,,related predictor only; original causal/event comparison differs
+31,失点と投手交代,insufficient_data,h_pitch_change_prior;h_prior_conceded_step,,related predictor only; original causal/event comparison differs
+32,交代と半回開始,insufficient_data,h_pitch_change_mid_half_prior,,related predictor only; original causal/event comparison differs
+33,連続凡退と代打,estimated,,,original design requires a different anchor or unsupported history
+34,バント後の攻撃,estimated,,,original design requires a different anchor or unsupported history
+35,チャンスでの投手交代,estimated,h_pitch_change_prior,,related predictor only; original causal/event comparison differs
+36,進塁打と犠打,estimated,h_bunt_1,,related predictor only; original causal/event comparison differs
