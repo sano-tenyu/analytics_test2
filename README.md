@@ -356,3 +356,22 @@ H2正式版r2の凍結モデルを比較し、予測期待値差と損失差を�
 ```
 
 出力：`output/phase_j_temporal_intervention_behavior_20261216`（iCloud実体へのリンク）。追加の初回分離は`scripts/prepare_phase_j.py --config config/paths.local.json --output 新規入力ディレクトリ`。既存H2入力も必要。通常実行で元データを再取得しない。development_7で全て未コミット。
+
+
+## 作業K：暫定Mの多面的検証
+
+**B：条件付き完了**。得点・出塁・三振・打者/投手行動のMを個別評価し、意思決定Mは判断機会の分母未復元のため保留。分布・時系列・構造重複対照・既存指標・モデル/学習期間安定性・実測対応・採否を保存。主/補助/感度を区別する。最終360試合Y未使用、正式開始終了閾値・単一統合Mなし、L未実施。
+
+[事前仕様](docs/phase_k_analysis_plan.md)・[14項目の結果](docs/phase_k_results.md)・[引継ぎ](docs/phase_k_handoff.md)
+
+```bash
+.venv-research/bin/python -B scripts/run_phase_k.py --stage train
+.venv-research/bin/python -B scripts/run_phase_k.py --stage predict
+.venv-research/bin/python -B scripts/run_phase_k.py --stage analyze
+.venv-research/bin/python -B scripts/run_phase_k.py --stage report
+.venv-research/bin/python -B -m unittest discover -s tests
+```
+
+新しい出力先で再現する場合は`--stage prepare --output 新規の絶対パス`を先に実行し、後続の各stageにも同じ`--output`を付ける。既存出力をprepareで上書きしない。
+
+入力はJのSHA封印済み学習1705/検証364試合。既存I/Jモデルを再利用し、追加行動モデルの系列はtrain内3前向きfoldで固定。出力は`output/phase_k_m_indicator_validation_20261216`（iCloud実体）。検証は反復利用され、指標採否は暫定。development_8の未コミット変更として保存。
