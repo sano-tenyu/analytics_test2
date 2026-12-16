@@ -341,3 +341,18 @@ H2正式版r2の凍結モデルを比較し、予測期待値差と損失差を�
 同じ検証364試合は再利用済み。暫定Mの値だけで流れの存在や持続を断定しない。全変更はdevelopment_6に未コミットで残す。J以降は未開始。
 
 独立検算は scripts/verify_phase_i.py、最終化は scripts/finalize_phase_i.py を使い、いずれも --config と --output を指定する。テストログは出力先 i_tests.log へ保存する。CSVは17桁保存、数値読込はround_trip。
+
+
+## 作業J：持続性・投手交代・行動変化
+
+**B：条件付き完了**。主1〜5PA・補助6〜10PA、公式PBP投手交代、打者/投手行動、36仮説対応を分析。[結果](docs/phase_j_results.md)、[事前仕様](docs/phase_j_analysis_plan.md)、[引継ぎ](docs/phase_j_handoff.md)。最終評価360試合のYは未使用。K/L未開始。
+
+```bash
+.venv-research/bin/python -B scripts/run_phase_j.py --stage j1
+.venv-research/bin/python -B scripts/run_phase_j.py --stage j2
+.venv-research/bin/python -B scripts/run_phase_j.py --stage j3
+.venv-research/bin/python -B scripts/run_phase_j.py --stage report
+.venv-research/bin/python -B -m unittest discover -s tests
+```
+
+出力：`output/phase_j_temporal_intervention_behavior_20261216`（iCloud実体へのリンク）。追加の初回分離は`scripts/prepare_phase_j.py --config config/paths.local.json --output 新規入力ディレクトリ`。既存H2入力も必要。通常実行で元データを再取得しない。development_7で全て未コミット。
