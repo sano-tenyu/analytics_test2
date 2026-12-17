@@ -375,3 +375,19 @@ H2正式版r2の凍結モデルを比較し、予測期待値差と損失差を�
 新しい出力先で再現する場合は`--stage prepare --output 新規の絶対パス`を先に実行し、後続の各stageにも同じ`--output`を付ける。既存出力をprepareで上書きしない。
 
 入力はJのSHA封印済み学習1705/検証364試合。既存I/Jモデルを再利用し、追加行動モデルの系列はtrain内3前向きfoldで固定。出力は`output/phase_k_m_indicator_validation_20261216`（iCloud実体）。検証は反復利用され、指標採否は暫定。development_8の未コミット変更として保存。
+
+
+## 作業K-R1：既存結果の総点検・原因分析
+
+**A：診断工程完了**。391保存仕様・対応予測を検算しA0/B373/C18、意思決定保留別1を再現。学習安定性375件は未実施で、不安定と同義ではない。FF符号不一致は同27,587球中7,677球。単一原因は断定せず、事実→原因仮説→不足検証→再設計を15論点・14検証・3案に整理した。
+
+[仕様](docs/phase_k_r1_analysis_plan.md)・[15項目の結果](docs/phase_k_r1_results.md)・[K-R2引継ぎ](docs/phase_k_r1_handoff.md)・[進捗](docs/progress/K_R1_diagnostic_review.md)。出力は`output/phase_k_r1_diagnostic_review_20261216`（iCloud実体）。新規学習・推論・特徴量・M実装なし、最終360試合Y未使用。K-R2/K-R3/Lは未実行。development_9に未コミットで保存。
+
+```sh
+# 必ず未使用の絶対出力パスを指定。既存Kも既存K-R1も上書きしない。
+.venv-research/bin/python -B scripts/run_phase_k_r1.py --output /path/to/phase_k_r1_diagnostic_review_NEW
+.venv-research/bin/python -B scripts/report_phase_k_r1.py --output /path/to/phase_k_r1_diagnostic_review_NEW
+.venv-research/bin/python -B -m unittest discover -s tests -p test_phase_k_r1.py
+```
+
+既存Kのtrain/predict/analyzeは診断時には実行しない。K-R1テストは純粋集計13件のみで、学習を含む既存全テストの再実行はしない。再実行はK-R1以外の追加変更がないdevelopment_9で行い、README追記の重複はレビューする。
