@@ -391,3 +391,21 @@ H2正式版r2の凍結モデルを比較し、予測期待値差と損失差を�
 ```
 
 既存Kのtrain/predict/analyzeは診断時には実行しない。K-R1テストは純粋集計13件のみで、学習を含む既存全テストの再実行はしない。再実行はK-R1以外の追加変更がないdevelopment_9で行い、README追記の重複はレビューする。
+
+
+## 作業K-R2：推定方法・安定性の比較
+
+**B：条件付き完了**。既存の基本式とS/H/Yを維持し、24論理仕様でA独立2モデル/B共有基準OOF補正/C正則化・複雑度/D共通等重みを比較。主15を5領域均等に固定。5主領域h1で試合単位12回再学習、既知DGP対照を実施。B非線形・全工程bootstrap、実MLBの交換null、精密な多数回区間は未実施。`venue_id`は検証全欠損で、球場調整の成立と解釈しない。
+
+[計画](docs/phase_k_r2_analysis_plan.md)・[19項目の結果](docs/phase_k_r2_results.md)・[引継ぎ](docs/phase_k_r2_handoff.md)。出力は`output/phase_k_r2_estimation_review_20261218`（iCloud実体）。development_10のみ、未コミット、最終360YとK-R3/K-R4/Lは未使用。
+
+```sh
+# 新規の未使用出力へ準備し、全stageに同じ出力を指定する
+.venv-research/bin/python -B scripts/prepare_phase_k_r2.py --output /path/to/phase_k_r2_NEW
+.venv-research/bin/python -B scripts/run_phase_k_r2.py --stage train --output /path/to/phase_k_r2_NEW
+.venv-research/bin/python -B scripts/run_phase_k_r2.py --stage analyze --output /path/to/phase_k_r2_NEW
+.venv-research/bin/python -B scripts/run_phase_k_r2.py --stage report --output /path/to/phase_k_r2_NEW
+.venv-research/bin/python -B scripts/run_phase_k_r2.py --stage verify --output /path/to/phase_k_r2_NEW
+```
+
+学習は専用出力のSHA一致キャッシュから再開でき、reportは二重追記を拒否する。旧Kのtrain/predictを実行しない。主/補助・反復validation・学習標本不確実性を区別し、正式な流れ指標は採用していない。
