@@ -416,3 +416,11 @@ H2正式版r2の凍結モデルを比較し、予測期待値差と損失差を�
 工程B。P06を登板直前の味方攻撃とセーブ結果の関連へ更新。`output/phase_k_r3_1_pitcher_appearance_dataset_20261218_r2`。 [計画](docs/phase_k_r3_1_analysis_plan.md)・[設計](docs/phase_k_r3_1_dataset_design.md)・[結果](docs/phase_k_r3_1_results.md)・[引継ぎ](docs/phase_k_r3_1_handoff.md)。
 
 `.venv-research/bin/python -B scripts/build_phase_k_r3_1.py --output 新規絶対パス` 、`scripts/enrich_phase_k_r3_1.py --output 同じパス`、`scripts/report_phase_k_r3_1.py --output 同じパス` を使用。
+
+
+## 作業K-R3-2 総合再点検
+
+**C：未完了（主要監査・一部修正済み）**。development_13。実読34表・列名789。球場の公式game_pk補完表、BF別定義表、P06比較仕様を作成した。詳細は[結果](docs/phase_k_r3_2_results.md)・[引継ぎ](docs/phase_k_r3_2_handoff.md)。出力はoutput/phase_k_r3_2_comprehensive_review_20261218。最終360未使用。
+
+
+追加監査でアウト2件および登板実績なし1件の修正差分を確定。P01〜P12の観測候補数を記録。182テスト・80独立検算成功。
