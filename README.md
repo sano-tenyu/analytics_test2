@@ -409,3 +409,10 @@ H2正式版r2の凍結モデルを比較し、予測期待値差と損失差を�
 ```
 
 学習は専用出力のSHA一致キャッシュから再開でき、reportは二重追記を拒否する。旧Kのtrain/predictを実行しない。主/補助・反復validation・学習標本不確実性を区別し、正式な流れ指標は採用していない。
+
+
+## 作業K-R3-1
+
+工程B。P06を登板直前の味方攻撃とセーブ結果の関連へ更新。`output/phase_k_r3_1_pitcher_appearance_dataset_20261218_r2`。 [計画](docs/phase_k_r3_1_analysis_plan.md)・[設計](docs/phase_k_r3_1_dataset_design.md)・[結果](docs/phase_k_r3_1_results.md)・[引継ぎ](docs/phase_k_r3_1_handoff.md)。
+
+`.venv-research/bin/python -B scripts/build_phase_k_r3_1.py --output 新規絶対パス` 、`scripts/enrich_phase_k_r3_1.py --output 同じパス`、`scripts/report_phase_k_r3_1.py --output 同じパス` を使用。
