@@ -431,3 +431,12 @@ H2正式版r2の凍結モデルを比較し、予測期待値差と損失差を�
 **B：条件付き完了。** 主なデータ修正、28関連表の全再構築、独立指標検算、S/H/Y再構築、既存391系列の影響確認とR2代表24×6の対照再評価を実施。P09/P10・意思決定の適格性、Fの公式イベント再実行、独立最終評価、学習標本再抽出の追加評価が残る。後続の条件付き検証に使用できる。仮説検定や新指標の採用は今回実施しない。
 
 全2,069試合の球場を補完、17,577登板の公式BF・アウト・球数一致、28表再構築。固定PA S/H/Yと元の比較族の再評価を実施。出力 output/phase_k_r3_2_r_reconstruction_20261219。詳細 [結果](docs/phase_k_r3_2_r_results.md)・[引継ぎ](docs/phase_k_r3_2_r_handoff.md)。development_14 未コミット。最終評価360内容未使用。
+
+
+## K-R3-3 投手関連仮説の検証（2026-12-23）
+
+**B：条件付き完了。** development_15。学習1705・検証364試合、156555 PA・608450実投球。主関連13比較中11推定、P09/P11は共通支持域不足。主関連のBH補正後支持0、対応予測185仕様中P07改善1・P12悪化1・183不明。固定起点154仕様で改善確認0。Mの公式・研究定義は従前通り。最終360試合未使用。
+
+[計画](docs/phase_k_r3_3_analysis_plan.md)・[総合結果](docs/phase_k_r3_3_results.md)・[引継ぎ](docs/phase_k_r3_3_handoff.md)・[進捗](docs/progress/K_R3_3_pitcher_hypothesis_analysis.md)。出力先：`output/phase_k_r3_3_pitcher_hypothesis_analysis_20261223_r3/`（実体は移動後のdataのコピー）。表の全精度は各CSVを参照。
+
+実行順は `run_phase_k_r3_3.py` → `phase_k_r3_3_pending_support.py` → `phase_k_r3_3_p10.py` → `phase_k_r3_3_supplement.py` → `phase_k_r3_3_persistence.py` → `phase_k_r3_3_secondary.py` → `phase_k_r3_3_domains.py` → `phase_k_r3_3_horizon_points.py` → `verify_phase_k_r3_3.py` → `finalize_phase_k_r3_3.py`（各scripts/、.venv-research/bin/python -B、リポジトリルートから）。再実行時は環境変数 KR33_OUTPUT に新規出力の絶対パスを設定。旧出力を上書きしない。
