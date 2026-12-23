@@ -449,3 +449,12 @@ H2正式版r2の凍結モデルを比較し、予測期待値差と損失差を�
 [計画](docs/phase_k_r3_6_analysis_plan.md)・[総合結果](docs/phase_k_r3_6_results.md)・[引継ぎ](docs/phase_k_r3_6_handoff.md)・[進捗](docs/progress/K_R3_6_composite_formula_design.md)。出力先 `output/phase_k_r3_6_composite_formula_design_20261224`（実体は移動後のdataのコピー）。全精度の数値・各比較の観測数はCSV参照。
 
 実行はリポジトリルートの既存 .venv-research/bin/python -B で scripts/run_phase_k_r3_6.py --stage prepare --output 新規絶対パス、その後 --stage evaluate、audit_phase_k_r3_6.py、supplement_phase_k_r3_6.py、report_phase_k_r3_6.py（いずれも --output 同じパス）。準備済みprepared.joblibから評価再開可能。
+
+
+## K-R3-7 時間構造・蓄積・減衰・持続の予備検証（2026-12-24）
+
+**B：条件付き完了。** development_17。初期328試合を参照、後続学習1377試合・検証364試合。主要140比較および主固定起点60比較で改善0件。固定起点、実時間、非対称、分離、状態、反転、代表100学習再抽出。最終360未使用、正式採用・実証半減期未確立。
+
+[計画](docs/phase_k_r3_7_analysis_plan.md)・[結果](docs/phase_k_r3_7_results.md)・[引継ぎ](docs/phase_k_r3_7_handoff.md)・[進捗](docs/progress/K_R3_7_temporal_momentum_design.md)。出力先 output/phase_k_r3_7_temporal_momentum_design_20261224（外部dataのコピー）。全精度・個別比較はCSVを参照。
+
+実行順：既存 .venv-research/bin/python -B scripts/run_phase_k_r3_7.py --stage prepare --output 新規パス、同じパスで --stage fit。supplement_phase_k_r3_7.py --stage states / supplement / bootstrap / audit、individual_phase_k_r3_7.py、extra_phase_k_r3_7.py、report_phase_k_r3_7.py（同じ --output）。prepare中断から resume_prepare、prepared_temporal.joblibからfit再開可能。
