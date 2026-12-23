@@ -458,3 +458,14 @@ H2正式版r2の凍結モデルを比較し、予測期待値差と損失差を�
 [計画](docs/phase_k_r3_7_analysis_plan.md)・[結果](docs/phase_k_r3_7_results.md)・[引継ぎ](docs/phase_k_r3_7_handoff.md)・[進捗](docs/progress/K_R3_7_temporal_momentum_design.md)。出力先 output/phase_k_r3_7_temporal_momentum_design_20261224（外部dataのコピー）。全精度・個別比較はCSVを参照。
 
 実行順：既存 .venv-research/bin/python -B scripts/run_phase_k_r3_7.py --stage prepare --output 新規パス、同じパスで --stage fit。supplement_phase_k_r3_7.py --stage states / supplement / bootstrap / audit、individual_phase_k_r3_7.py、extra_phase_k_r3_7.py、report_phase_k_r3_7.py（同じ --output）。prepare中断から resume_prepare、prepared_temporal.joblibからfit再開可能。
+
+
+## K-R3-8 新しい流れの数式の本格検証（2026-12-24）
+
+**B：条件付き完了。** development_18。固定2,069試合、早期参照328試合、5主要領域と追加目的変数・意思決定記述。1000回対応クラスタ、100回代表全工程再標本化、合成12過程40反復、固定起点、定義V01〜V18・原因D01〜D20を評価。最終360未使用、正式採用保留。
+
+[計画](docs/phase_k_r3_8_analysis_plan.md)・[結果](docs/phase_k_r3_8_results.md)・[引継ぎ](docs/phase_k_r3_8_handoff.md)・[進捗](docs/progress/K_R3_8_full_formula_validation.md)。出力先 output/phase_k_r3_8_full_formula_validation_20261224（外部dataのコピー）。すべての個別予測、数式仕様、比較、検定と未確認結果はCSV参照。
+
+既存 .venv-research/bin/python -B scripts/run_phase_k_r3_8.py --stage prepare / select / evaluate --output 新規パス。以後 persistence / bootstrap / extra / diagnostics / association / ablation / audit / report 各phase_k_r3_8.py（同じ --output）。extraは --stage synthetic / continuous / hypotheses、persistence --states-only で状態再開。全データは専用外部出力。
+
+補足：association_phase_k_r3_8.py で線形・非線形調整感度・候補区間を生成、final_checks_phase_k_r3_8.py で同一未来結果の逐次更新・同一20PA実時間を検証。合成被覆率は個別True/Falseを数値化した synthetic_summary_final.csv を使用。
