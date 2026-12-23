@@ -440,3 +440,12 @@ H2正式版r2の凍結モデルを比較し、予測期待値差と損失差を�
 [計画](docs/phase_k_r3_3_analysis_plan.md)・[総合結果](docs/phase_k_r3_3_results.md)・[引継ぎ](docs/phase_k_r3_3_handoff.md)・[進捗](docs/progress/K_R3_3_pitcher_hypothesis_analysis.md)。出力先：`output/phase_k_r3_3_pitcher_hypothesis_analysis_20261223_r3/`（実体は移動後のdataのコピー）。表の全精度は各CSVを参照。
 
 実行順は `run_phase_k_r3_3.py` → `phase_k_r3_3_pending_support.py` → `phase_k_r3_3_p10.py` → `phase_k_r3_3_supplement.py` → `phase_k_r3_3_persistence.py` → `phase_k_r3_3_secondary.py` → `phase_k_r3_3_domains.py` → `phase_k_r3_3_horizon_points.py` → `verify_phase_k_r3_3.py` → `finalize_phase_k_r3_3.py`（各scripts/、.venv-research/bin/python -B、リポジトリルートから）。再実行時は環境変数 KR33_OUTPUT に新規出力の絶対パスを設定。旧出力を上書きしない。
+
+
+## K-R3-6 複合数式設計・予備検証（2026-12-24）
+
+**B：条件付き完了。** development_16。工程変更：K-R3-6→K-R3-7→K-R3-8→K-R3-4→K-R3-5→K-R4→L。WE・WPA・RE・RE24・LIの数学的関係、尺度、重み、統合/分離、OOF残差、モデル・アブレーションを評価。固定2,069試合、最終360未使用。正式採用数式は保留。
+
+[計画](docs/phase_k_r3_6_analysis_plan.md)・[総合結果](docs/phase_k_r3_6_results.md)・[引継ぎ](docs/phase_k_r3_6_handoff.md)・[進捗](docs/progress/K_R3_6_composite_formula_design.md)。出力先 `output/phase_k_r3_6_composite_formula_design_20261224`（実体は移動後のdataのコピー）。全精度の数値・各比較の観測数はCSV参照。
+
+実行はリポジトリルートの既存 .venv-research/bin/python -B で scripts/run_phase_k_r3_6.py --stage prepare --output 新規絶対パス、その後 --stage evaluate、audit_phase_k_r3_6.py、supplement_phase_k_r3_6.py、report_phase_k_r3_6.py（いずれも --output 同じパス）。準備済みprepared.joblibから評価再開可能。
