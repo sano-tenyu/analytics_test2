@@ -492,3 +492,25 @@ done
 ```
 
 実行済み成果物は `output/phase_k_r3_4_vector_momentum_analysis_20261225/` から参照できる。大容量成果物の実体は既存の研究用データ保存先。図と資料の再生成は、`"$PY" -B scripts/report_phase_k_r3_4.py --output "$OUT"` を実行する。資料の生成先はチェックアウト内の `docs/`。
+
+## 作業K-R3-5　投手登板のベクトル空間分析
+
+投球・PA・登板に観測単位を分け、本人履歴、前任投手、味方攻撃、登板間履歴を比較した。総合判定は **B（条件付き完了）**。[総合結果](docs/phase_k_r3_5_results.md) · [研究全体の再評価資料](docs/phase_k_r3_5_research_review_materials.md)
+
+既存の封印済みデータを保持した `development_20` のクリーンなチェックアウトで以下を実行する。新規実験ごとに未使用の出力先を指定する。実行済み成果物は `output/phase_k_r3_5_pitcher_vector_momentum_analysis_20261225/` にリンク済み。
+
+```bash
+PY=.venv-research/bin/python
+OUT="$PWD/output/phase_k_r3_5_pitcher_vector_momentum_analysis_new"
+"$PY" -B scripts/pitcher_r35_prepare.py --stage seal --output "$OUT"
+"$PY" -B scripts/pitcher_r35_prepare.py --stage prepare --output "$OUT"
+for stage in main_predictions horizons matched geometry robustness adjustment_check next_half residual_check; do
+  "$PY" -B scripts/pitcher_r35_evaluate.py --stage "$stage" --output "$OUT"
+done
+"$PY" -B scripts/pitcher_r35_verify.py --stage describe --output "$OUT"
+"$PY" -B scripts/pitcher_r35_verify.py --stage verify --output "$OUT"
+"$PY" -B -m unittest discover -s tests > "$OUT/tests.log" 2>&1
+"$PY" -B scripts/pitcher_r35_report.py --output "$OUT"
+```
+
+`document_crosswalk.csv` は指定資料を統合した対応表。主要比較と追加検証、打ち切り、適用できる母集団を照合できる。K-R3-5の残存事項を確認したうえで研究全体を再評価する。
