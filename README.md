@@ -469,3 +469,26 @@ H2正式版r2の凍結モデルを比較し、予測期待値差と損失差を�
 既存 .venv-research/bin/python -B scripts/run_phase_k_r3_8.py --stage prepare / select / evaluate --output 新規パス。以後 persistence / bootstrap / extra / diagnostics / association / ablation / audit / report 各phase_k_r3_8.py（同じ --output）。extraは --stage synthetic / continuous / hypotheses、persistence --states-only で状態再開。全データは専用外部出力。
 
 補足：association_phase_k_r3_8.py で線形・非線形調整感度・候補区間を生成、final_checks_phase_k_r3_8.py で同一未来結果の逐次更新・同一20PA実時間を検証。合成被覆率は個別True/Falseを数値化した synthetic_summary_final.csv を使用。
+
+## 作業K-R3-4　ベクトル空間分析
+
+結果は **B（条件付き完了）**。現在状態と履歴を比べた主要150比較のうち、補正後の改善2件、悪化2件。平均球速の改善は個別ラグモデルとの比較で確認した。現在状態だけを基準とする増分が確認できた主要比較は初球スイングの正負分離モデル。固定起点の1〜5PAでは追加予測価値の改善を確認できなかった。実行結果、図と研究上の制約は[総合結果](docs/phase_k_r3_4_results.md)を参照。
+
+`development_19` で、作業K-R3-8の検証済み成果物が保存済みの環境から実行する。既存実行とは別の、新しい保存先名を使う。
+
+```bash
+PY=.venv-research/bin/python
+OUT="$PWD/output/phase_k_r3_4_vector_momentum_analysis_new"
+"$PY" -B scripts/run_phase_k_r3_4.py --stage prepare --output "$OUT"
+"$PY" -B scripts/run_phase_k_r3_4.py --stage evaluate --output "$OUT"
+for stage in horizons geometry synthetic stability; do
+  "$PY" -B scripts/supplement_phase_k_r3_4.py --stage "$stage" --output "$OUT"
+done
+for stage in diagnose context routes verify_targets audit; do
+  "$PY" -B scripts/diagnose_phase_k_r3_4.py --stage "$stage" --output "$OUT"
+done
+"$PY" -B -m unittest discover -s tests > "$OUT/tests.log" 2>&1
+"$PY" -B -m unittest discover -s tests -p test_phase_k_r3_4.py > "$OUT/vector_tests.log" 2>&1
+```
+
+実行済み成果物は `output/phase_k_r3_4_vector_momentum_analysis_20261225/` から参照できる。大容量成果物の実体は既存の研究用データ保存先。図と資料の再生成は、`"$PY" -B scripts/report_phase_k_r3_4.py --output "$OUT"` を実行する。資料の生成先はチェックアウト内の `docs/`。
