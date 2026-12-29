@@ -1,0 +1,11 @@
+{
+  "version":1, "selection_seed":22017, "evaluation_seed":22027, "pilot":100, "null_reps":2000, "other_reps":500, "bootstrap":199,
+  "cases":["null","A05","A06_observed","A06_hidden","A01_rare","immediate","decay","opposite"],
+  "methods":["player_normal","crossed_t","wild_additive","guarded_t"],
+  "target":"固定起点・各h観測可能な両群セルの合併分布。h=1,3,5と後期平均。E-C。全セル推論は無支持時不可。",
+  "family":"4対比の両側Bonferroni .05。wildのみ同時最大絶対t。直後と後期平均で同符号の棄却、各後期点も同符号を持続候補。等価性は別審査。",
+  "design":"48試合×4登板×8連続起点。64投手は複数試合を担当。ゲーム、投手、重なる到達時点の乱数を共有。能力×役割セル。後続打者は別IDの機会。最終hには交代・終了・記録欠落を適用。",
+  "adoption":"重要帰無のFWER Wilson95%上限<=.07（名目から最大2ptまで）かつ成功率>=.90、直後のみの持続誤判定上限<=.07。候補順 crossed_t, wild_additive, guarded_t。保留率高なら探索限定。pilotは動作診断のみ、評価系列で再調整しない。",
+  "hold":"全hで各採用セル両群2以上。guardedは両群各セル10以上・各群20投手以上を要求。群欠落は推定不能。失敗は反復台帳に残す。",
+  "priority":"定義、比較の妥当性、測定、誤検出、精度、独立再現の順。既往の有意性は使わない。"
+}
