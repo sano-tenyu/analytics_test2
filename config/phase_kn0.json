@@ -1,0 +1,12 @@
+{
+ "version":"K-N0-v1.0",
+ "primary":{"A05":"A05-03","A06":"A06-04"},
+ "years":{"2022":"candidate_unverified","2023":"candidate_unverified","2024":"candidate_unverified","2025":"candidate_unverified"},
+ "split_2026":{"development":1705,"validation_reused":364,"final_locked":360},
+ "time":{"primary":1,"persistence":[1,3,5],"late_average":[3,5],"aux":[2,4],"exploratory":[6,7,8,9,10]},
+ "families":{"F-PRIMARY":{"alpha":0.05,"two_sided":true,"slots":2,"correction":"Bonferroni"},"F-TIME":{"alpha":0.05,"two_sided":true,"slots":8,"correction":"Bonferroni","requires_primary":true}},
+ "power":{"design_delta_pp":3,"deltas_pp":[1,2,3,4,5],"targets":[0.8,0.9],"prior_games":{"A01":62500,"A05":8383,"A06":7427},"prior_tests":3,"prior_design_effect":2,"practical_delta_pp":null},
+ "pre_outcome_gate":{"per_arm_per_stratum_floor":2,"wild_cluster_preferred":true,"wilson_upper_fwer":0.07,"success_rate_min":0.90,"wilson_upper_false_persistence":0.07,"null_reps_target":2000},
+ "exclude_velocity":["outcome","feature","lag","derived","composite","ability","fatigue","eligibility","missingness_filter","weight","model_selection","interpretation"],
+ "execution_authorized":false
+}
