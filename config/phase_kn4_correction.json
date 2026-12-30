@@ -1,0 +1,12 @@
+{
+ "version":"KN4-Correction-v1",
+ "scope":"physically separated 2026 training only",
+ "primary_replay":["support-A-h1-zone_rate","support-A-h1-reach","escape-A-h1-first_swing","escape-A-h1-reach","concede-A-h1-zone_rate","concede-A-h1-reach"],
+ "multiplicity":{"primary":"Holm fixed six","coverage":"Holm fixed history/endpoint grid","adjustment":"Holm six","same_clock":"BH across main clocks and endpoints, missing estimates retained in family size where reported"},
+ "continuous_support":{"cell_min":20,"each_side_min":5,"min_central_cell_range":0.10,"global_tail_reference":[0.05,0.95],"step":0.10},
+ "ratio_precision":{"targets_pp":[1,2,3,5],"power":0.80,"families":[1,6,8],"yield_relative":[0.5,0.75,1.0],"variance_relative":[1.0,1.5]},
+ "strict_event":"requires independent complete official event stream inventory; subset of confirmed rows is insufficient",
+ "same_clocks":{"T01":[1,2,3,5],"T03":[1,2,3,5,10],"T06":[1,2,3,5,10]},
+ "simulation":{"method_seed":202605,"calibration_seed":202606,"null_reps":2000,"effects_pp":[0,1,2,3,5],"gate_wilson_max":0.07,"gate_estimability_min":0.90,"power_target":0.80,"heldout_method":"locked before real-result rerun"},
+ "definition":"流れとは、現在の試合状況だけでは説明できない、そこに至るまでの成功・失敗や試合展開が、その後の意思決定・行動・結果に及ぼす持続的な影響である。"
+}
