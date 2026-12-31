@@ -1,0 +1,65 @@
+{
+  "contract_version": "K-N5-Blind-QA-Pre-draft01",
+  "approval": {"live_qa": false, "formal_k_n5": false, "g_validation": false},
+  "prototype": {
+    "mode": "synthetic_only",
+    "input_root": "private TemporaryDirectory created by the test object; no production mode or user root",
+    "max_bytes_per_fixture": 65536,
+    "allowlist": {
+      "split_games.csv": {"lane": "split", "columns": ["synthetic_game_id", "year", "split", "last_seen_date"]},
+      "measurement_pairs.csv": {"lane": "measurement", "columns": ["fixture_pair", "year", "reconstructed", "independent_reference"]},
+      "support_events.csv": {"lane": "support", "columns": ["fixture_opportunity", "year", "has_next_opportunity", "history_complete", "classifiable_flag", "u_bin"]}
+    },
+    "deny_before_open": ["non-allowlisted fixture file", "wrong lane", "absolute or non-leaf filename", "symbolic link", "hard link or non-regular file", "live or disabled mode"],
+    "fail_closed": ["schema mismatch including extra columns", "unsupported synthetic ID or value", "unknown partition", "late reference or duplicate game", "out-of-schema report", "processing error"]
+  },
+  "proposed_live_lanes": {
+    "inventory": {
+      "keeper": "data manager",
+      "fields": ["issuer_version", "authorized_source_identifier", "season", "season_type", "canonical_game_id", "schedule_date", "play_or_resume_date", "information_available_date", "last_completed_segment_date", "game_role", "approved_scope_identifier"],
+      "release": "only annual pre-approved counts and decision states"
+    },
+    "state_and_sequence": {
+      "keeper": "state and opportunity worker",
+      "fields": ["source_version", "season", "opaque_game_key", "game_segment", "official_event_order", "source_pa_ordinal", "inning", "side", "offense_token", "defense_token", "batter_token", "pitcher_token", "official_pa_end_flag", "pa_resolution_class", "outs_before", "outs_after", "bases_before", "bases_after", "visitor_runs_before", "host_runs_before", "visitor_runs_after", "host_runs_after", "event_kind", "substitution_code", "game_end_flag", "game_context_rule"],
+      "restriction": "past antecedents and boundary status only; transform and emit only masked availability and state for target encounters; no future endpoint labels in this lane"
+    },
+    "pitch_measurement": {
+      "keeper": "isolated measurement worker",
+      "fields": ["source_version", "season", "lane_local_pair_token", "source_event_order", "source_pa_ordinal_local", "pitch_sequence_tokens", "count_before", "provider_pitch_total", "physical_flag", "same_actor_flag", "official_pitch_marker", "independent_label_code", "reconstructed_label_code"],
+      "restriction": "minimum during execution; comparison/sample frozen on keys before labels; no U, group membership, outcome result, cross-lane keys or team/player IDs shared with support"
+    },
+    "historical_exposure": {
+      "keeper": "separately approved derivation worker",
+      "fields": ["season", "opaque_origin_token", "past_pa_ordinal", "past_terminal_outcome_code", "features_before_past_pa", "expected_reach_probability", "expectation_version", "expectation_training_end_date", "expectation_calibration_end_date", "cutoff_date", "confirmed_terminal_flag"],
+      "restriction": "past PA Z only after that PA has ended and before the target PA; no target Y or code output. Exposure, support, ESS remain blocked until reference approval and a separately authorized outcome-sealed derivation exist"
+    },
+    "support_without_y": {
+      "keeper": "support worker",
+      "fields": ["season", "opaque_origin_token", "opaque_game_token", "past_actor_cluster_tokens", "target_actor_cluster_tokens", "state_cell", "origin_valid_flag", "history_complete_flag", "successor_exists_flag", "classifiable_flag", "time_opportunity_flag", "defense_surprise_u", "weight", "residual_u"],
+      "restriction": "classifiable flag only, no target Swing/Take value, event codes after anchor, target PA terminal result, or join key from the measurement lane"
+    }
+  },
+  "release": {
+    "group_keys": ["year"],
+    "minimum_underlying_games": 20,
+    "minimum_cell": 20,
+    "measurement_agreement_minimum_pairs_proposal": 200,
+    "count_interval_width": 10,
+    "unit_interval_width": 0.05,
+    "statuses": ["released", "withheld", "not_evaluated"],
+    "closed_record_keys": ["year", "metric_id", "status", "lower", "upper"],
+    "synthetic_metrics": {"observed_opportunities": "count", "swing_measurement_agreement": "rate", "support_yield": "rate"},
+    "cumulative_budget": "single approved annual report per frozen release family; no filters, intersections, repeated release, exact complementary totals, or arbitrary output",
+    "complementary_suppression": "suppress otherwise disclosive complementary metrics at the full release-table level before release; one-row prototype is a prerequisite only",
+    "forbidden": ["rows and identifiers", "future Y/marginals or Y by exposure", "U by Swing/result", "effect/direction", "coefficients", "test statistics", "p or q", "predictive performance", "histograms or charts split by future result", "free-text diagnostics, paths and raw payloads", "joinable caches, work files or screenshots"]
+  },
+  "audit_log": {
+    "prototype_fields": ["step", "decision", "code"],
+    "live_extra_allowlist": ["utc", "run_id", "artifact_role_id", "principal_role", "approval_version", "decision_code"],
+    "restriction": "structured fixed enums only; retain in manager-only storage; no traceback, raw values, keys, token strings, paths, label counts or excerpts"
+  },
+  "hard_stops": ["no approval", "no read-only boundary with denied outsider access", "mixed or unauthorized source", "final_360 content, metadata-derived content hash, features or labels", "role collision or cross-lane join", "prior-time or partition overlap breach", "unapproved speed-origin data", "unexpected output or error", "suspected leak"],
+  "protected_partitions": ["final_360", "2026 validation individual data", "unapproved 2022-2025 contents"],
+  "live_runner_present": false
+}
