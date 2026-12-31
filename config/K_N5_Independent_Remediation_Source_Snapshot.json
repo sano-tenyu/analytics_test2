@@ -1,0 +1,15 @@
+{
+  "git_head": "43e339d7b54b42837a68679556a242658440b557",
+  "tree": "development_gemini_17 working tree, includes uncommitted remediation",
+  "frozen_script_sha256": "f26848993d2194cee83103ba42b994c028cd3f7bc15d699b6a30750eae8ab30a",
+  "paths": {
+    "src/g_blind_qa/__init__.py": "c54d4fe973b46a7559b20c02111dff59d8b2d5b6554d674556ceb561170e1f06",
+    "src/g_blind_qa/retrosheet_parser.py": "34f72b7852086326067ae155a4d7c81166a01705524d461361ac94dd2bc0e00f",
+    "src/g_blind_qa/state_sequence.py": "9667778756173f9dda84e950717c52dfe6e159798683da53989bc95415462edd",
+    "src/g_blind_qa/ic02a_builder.py": "68f940b7388167a8163ca04baa546df9a526af111a5db1a0ce0a4bedd4608fef",
+    "src/g_blind_qa/qa_aggregator.py": "78219b4afcdd1895e9ae4745e9335abd693a3db88bfc0e380ddc90a6e9c0f7c7",
+    "src/g_blind_qa/retrosheet_cli.py": "c86034ebcbcf01353801b11f5f7b507b132ba08949498d9520e31f7493b3208c",
+    "src/g_blind_qa/fixture_session.py": "4039ee3d278546a6534323b88ee14c4d1e690ed54337594d5a9ed086182902aa",
+    "output/G_K_N5_Blind_QA_Setup_Input_Output_Contract.json": "0afdeb7fd70deb4ddfa41797ff554d5f0c6a26ad1d3e24b9fc13f07796357649"
+  }
+}
