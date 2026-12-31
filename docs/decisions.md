@@ -26,3 +26,8 @@
 - **固定v5の合成実VM試験のみ承認。** 承認の記録と試験結果は別。現時点の実VMはNOT_RUN。実データ搬入、Blind-QA本番、期待値モデル学習、独立仮説検証は未承認。
 
 [研究進捗と次回監査](progress/K_N5_Blind_QA.md) · [段階別の監査仕様](K_N5_Blind_QA_Staged_Measurement_Specification.md) · [入出力契約の追補](../config/K_N5_Blind_QA_Staged_Contract_Addendum.json)
+
+
+## K-N5 Blind-QA-Setup 第4次独立再監査（2026-12-31）
+
+研究者決定RD-01の方式B・段階別評価③・v5合成実VM承認を維持。研究者が確認したv5の接続・読み取り専用性・SHA・NIC/経路は正式なVM01〜07の実行には計上しない。第4次独立再監査はC。Gate B、実データ利用、v6の正式固定は保留。G03/G04/G06の新分母との対応は別承認、G05〜G07はUNMEASURED。 [総合報告](K_N5_Independent_Remediation_Reaudit_IV_Final_Report.md) · [工程別判定](../output/phase_k_n5_independent_remediation_reaudit_iv_run01/K_N5_Independent_Remediation_IV_Stage_Gate_Status.csv)
