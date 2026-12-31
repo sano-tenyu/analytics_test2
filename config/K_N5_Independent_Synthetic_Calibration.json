@@ -1,0 +1,32 @@
+{
+  "version": "IC02a-synthetic-calibration-1",
+  "scope": "fully synthetic only; no season files, PA or outcomes",
+  "seed": 38122026,
+  "replicates_per_case": 2000,
+  "nominal_alpha": 0.05,
+  "effect_unit": "probability points per +0.10 U",
+  "games": 72,
+  "teams": 24,
+  "slots_by_game": [6, 12, 18],
+  "methods": ["game_CR1", "game_CR2_Satt", "game_team_two_way_CR1"],
+  "cases": [
+    {"id": "base_null", "design": "base", "true_pp": 0},
+    {"id": "crossed_null", "design": "crossed", "true_pp": 0},
+    {"id": "crossed_1", "design": "crossed", "true_pp": 1},
+    {"id": "crossed_2", "design": "crossed", "true_pp": 2},
+    {"id": "crossed_minus2", "design": "crossed", "true_pp": -2},
+    {"id": "p_error_null", "design": "p_error", "true_pp": 0},
+    {"id": "p_error_2", "design": "p_error", "true_pp": 2},
+    {"id": "thin_guard_null", "design": "thin", "true_pp": 0}
+  ],
+  "diagnostic_gates": {
+    "success_minimum": 0.9,
+    "null_rejection_wilson_upper_maximum": 0.07,
+    "coverage_all_minimum": 0.93,
+    "coverage_all_maximum": 0.97,
+    "power_target": 0.8,
+    "absolute_bias_pp_review": 0.20,
+    "thin_support_target": "all replicates abstain without attempting inference"
+  },
+  "notes": "Fixed before execution. Failure counts in unconditional denominators; error/missingness results evaluated against latent imposed slope are sensitivity, not type I error. Prior work already covers broad effect and method grids."
+}
