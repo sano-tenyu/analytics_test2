@@ -1,0 +1,96 @@
+{
+  "contract_version": "K-N5-Blind-QA-RD-01",
+  "document_kind": "versioned audit specification addendum",
+  "applies_to": "future QA implementation and approval review",
+  "load_as_runtime_contract": false,
+  "base_contract": {
+    "path": "config/K_N5_Blind_QA_Pre_Input_Output_Contract.json",
+    "sha256": "42e7b53b38fc2c0e4bdd61d31922eafc66452338e8f69087b394519d98c7854a",
+    "inherit_safety_and_release_restrictions": true
+  },
+  "decision_record": {
+    "id": "K-N5-Blind-QA-RD-01",
+    "source": "explicit researcher decision in the conversation",
+    "recorded_date": "2026-12-31",
+    "researcher_approved": ["limited_single_researcher_blinding", "staged_recovery_evaluation", "synthetic_v5_vm_test"],
+    "measurement_specification": "docs/K_N5_Blind_QA_Staged_Measurement_Specification.md"
+  },
+  "approval": {
+    "synthetic_v5_vm_test": true,
+    "live_data_transfer": false,
+    "live_qa": false,
+    "reference_model_training": false,
+    "qa2_live": false,
+    "formal_k_n5": false,
+    "g_validation": false,
+    "final_evaluation_release": false,
+    "publish_new_metrics": false,
+    "approve_threshold_to_metric_mapping": false
+  },
+  "synthetic_test": {
+    "iso_name": "blind_qa_transfer_pkg_v5.iso",
+    "iso_sha256": "71dc4c4cd494aa2dc6f2d02096ac71baa5cca3e7ac3d6b7da98ad3922280c787",
+    "permitted_input_scope": "verified v5 synthetic fixtures only",
+    "execution_status": "NOT_RUN",
+    "vm_checks": ["VM01", "VM02", "VM03", "VM04", "VM05", "VM06", "VM07"],
+    "vm07_evidence": ["positive synthetic QA-1 result", "nonzero exit status for each expected refusal", "exact structured reason", "no output artifacts for each refusal"],
+    "formal_iso_freeze_approved": false
+  },
+  "access_control": {
+    "mode": "B",
+    "assurance": "limited blinding with access control and independently reviewed code",
+    "administrative_limit": "The researcher retains upper-level host and VM privileges. The arrangement does not confer independent third-party custody or prevent arbitrary actions by that privileged person.",
+    "mandatory_controls": [
+      "dedicated VM",
+      "separate administrator role and non-privileged execution account",
+      "network isolation and host sharing, clipboard, drag and drop and sync disabled",
+      "read-only input and version-pinned contract, code and media",
+      "preserved structured audit logs with unique run identifiers",
+      "single approved release with durable ledger and cumulative disclosure review",
+      "independent code audit"
+    ],
+    "separate_role_access": true,
+    "approval_and_exact_input_binding_required": true,
+    "qa1_input_validation": "Validate permitted members and both plays and gameinfo headers, types, valid missingness and finite numeric values before the processing path. Reject unapproved schema. QA-1 has no p, U, support, ESS or hypothesis test inputs or computation."
+  },
+  "measurement": {
+    "eligibility_frozen_before_recovery_or_classification": true,
+    "counting_unit": "one canonical defensive half-inning per approved game and half",
+    "stages": [
+      {"id": "N0", "numerator": "confirmed defensive half-innings in the fixed frame", "denominator": "fixed canonical defensive half-inning frame", "unresolved": "record unconfirmed frame coverage; retain confirmed half-innings with incomplete play logs"},
+      {"id": "N1", "numerator": "origin meets preapproved context and valid terminal PA conditions", "denominator": "N0", "unresolved": "retain in N0 and record structural ineligibility or unresolved origin separately"},
+      {"id": "N2", "numerator": "same team has a confirmed attack in the immediately adjacent half", "denominator": "N1", "unresolved": "retain in N1; distinguish verified absence of a next attack from incomplete records"},
+      {"id": "N3", "numerator": "official leadoff PA and physical-pitch opportunity independently established", "denominator": "N2", "unresolved": "retain in N2; separate structural no-pitch or no-PA from insufficient records"},
+      {"id": "N4", "numerator": "first physical pitch uniquely recovered", "denominator": "N3", "unresolved": "count unresolved recovery as not recovered in the fixed N3 denominator"},
+      {"id": "N5", "numerator": "recovered pitch has confirmed participant attribution and known Swing or Take", "denominator": "N4", "unresolved": "retain unresolved or unclassifiable cases in N4; no zero or Take imputation"},
+      {"id": "N6", "numerator": "measurement complete, valid T04/T08 and authorized prior reference, fixed support and analysis partition", "denominator": "N1", "conditional_denominator": "N5", "overall_denominator": "N0", "qa1_status": "UNMEASURED"}
+    ],
+    "legacy_overall_recovery_yield": {
+      "preserve": true,
+      "numerator": "legacy measurement records with a first physical pitch code",
+      "denominator": "all legacy measurement records",
+      "new_overall_diagnostic": "N4/N0",
+      "equivalence_requires_validation": true
+    },
+    "quality_gate_mapping_approval": "PENDING",
+    "candidate_mappings": {
+      "G03": {"primary_candidate": "N4/D03", "diagnostic": "N4/N3", "historical_candidate_minimum": 0.95, "approved_for_new_denominator": false, "D03": "fixed N1 clock candidates, minus only independently confirmed no next attack, no official leadoff PA, or structural no physical pitch exclusions known before recovery"},
+      "G04": {"primary_candidate": "N5/N4", "historical_candidate_minimum": 0.98, "historical_candidate_unknown_maximum": 0.02, "approved_for_new_denominator": false},
+      "G05": {"status": "UNMEASURED", "inherit_previous_definition_and_threshold_candidates": true},
+      "G06": {"status": "UNMEASURED", "inherit_previous_definition_and_threshold_candidates": true},
+      "G07": {"status": "UNMEASURED", "inherit_previous_definition_and_threshold_candidates": true}
+    },
+    "zero_denominator": "NOT_EVALUATED",
+    "do_not_impute_or_drop_failures": true
+  },
+  "release": {
+    "retain_base_release_fields_and_thresholds": true,
+    "minimum_underlying_games": 20,
+    "minimum_cell": 20,
+    "count_interval_width": 10,
+    "unit_interval_width": 0.05,
+    "annual_fixed_cohort_and_family_only": true,
+    "cross_stage_and_cross_report_suppression_required": true,
+    "staged_metrics_internal_pending_separate_release_approval": true
+  }
+}
