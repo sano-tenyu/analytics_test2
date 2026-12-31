@@ -1,0 +1,14 @@
+{
+  "git_head": "54db615752dcd968e61ef8583bd51ab91a3921c8",
+  "scope": "read-only allowlist, executable source for synthetic audit",
+  "paths": {
+    "src/g_blind_qa/__init__.py": "c54d4fe973b46a7559b20c02111dff59d8b2d5b6554d674556ceb561170e1f06",
+    "src/g_blind_qa/retrosheet_parser.py": "d337472c8178f0ebd924fd847eed79b87742d584c91cd08b5539c4ea784a006b",
+    "src/g_blind_qa/state_sequence.py": "179ba76e2a59922f84fb9c96ed68786b722cb61cf8010e7c67ed196cab586084",
+    "src/g_blind_qa/ic02a_builder.py": "ab89154320d0a8de71f0f96106671901d3309af96607219cdb3670bbdc644692",
+    "src/g_blind_qa/qa_aggregator.py": "775d1cb43058231c5dea7a0bbf1108ba51141fa9f5fe03f15fec7b9b47adf499",
+    "src/g_blind_qa/retrosheet_cli.py": "cce84a2863411b1c2415e6330c2a5e15a69d43be98da356790a1df1e60cf81cd",
+    "src/g_blind_qa/fixture_session.py": "4039ee3d278546a6534323b88ee14c4d1e690ed54337594d5a9ed086182902aa",
+    "output/G_K_N5_Blind_QA_Setup_Input_Output_Contract.json": "0afdeb7fd70deb4ddfa41797ff554d5f0c6a26ad1d3e24b9fc13f07796357649"
+  }
+}
